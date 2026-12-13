@@ -1,0 +1,116 @@
+[INFO] [launch]: All log files can be found below /home/humanoid/.ros/log/2026-10-07-20-58-34-069334-humanoid-NUC12WSHi5-27613
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [op3_manager-1]: process started with pid [27616]
+[INFO] [zmp_node-2]: process started with pid [27617]
+[INFO] [zmp_visualizer-3]: process started with pid [27618]
+[op3_manager-1] [INFO] [1791381514.150770877] [op3_manager]: manager->init
+[op3_manager-1] [INFO] [1791381514.153531452] [op3_manager]: Waiting for U2D2/OpenCR on /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0 (the manager will keep retrying while the robot is off or disconnected).
+[op3_manager-1] [INFO] [1791381514.185144203] [op3_manager]: Dynamixel power enabled through OpenCR.
+[op3_manager-1] [INFO] [1791381514.201537313] [op3_manager]: U2D2/OpenCR connection is ready.
+[op3_manager-1] /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0 added. (baudrate: 2000000)
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  1]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  2]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  3]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  4]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  5]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  6]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  7]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  8]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  9]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 10]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 11]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 12]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 13]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 14]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 15]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 16]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 17]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 18]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 19]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 20]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:200]        OPEN-CR added. 
+[zmp_node-2] [INFO] [1791381514.467382428] [zmp_node]: ZMP node started. Waiting for sensor data...
+[zmp_node-2] [INFO] [1791381514.467940106] [zmp_node]: Subscribing to IMU topics: /robotis/open_cr/imu and /robotis_op3/imu
+[zmp_node-2] [INFO] [1791381514.468165888] [zmp_node]: Subscribing to joint state topics: /robotis/present_joint_states and /robotis_op3/joint_states
+[zmp_node-2] [INFO] [1791381514.468376304] [zmp_node]: Subscribing to COM topics: /robotis_op3/com and /robotis_op3/com
+[zmp_visualizer-3] [INFO] [1791381514.518032454] [zmp_visualizer]: ZMP Visualizer Node Initialized
+[zmp_node-2] [WARN] [1791381514.602306075] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1791381514.603371439] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1791381516.702028591] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1791381516.703081853] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1791381518.702403357] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1791381518.703532974] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1791381520.802026936] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1791381520.803079483] [zmp_node]: Waiting for Joint States...
+[op3_manager-1] [INFO] [1791381521.018298810] [robotis_controller]: Load offsets...
+[op3_manager-1] [INFO] [1791381521.335199451] [op3_action_module]: Action Module speed_ratio: 1.00
+[op3_manager-1] [WARN] [1791381521.347693543] [op3_head_control_module]: Head control - angle unit : 30.000000
+[op3_manager-1] [INFO] [1791381521.371978109] [op3_tuning_module]: parse pose for moving init pose
+[op3_manager-1] [WARN] [1791381521.372438514] [op3_tuning_module]: Get the init gain from Dxl init file
+[op3_manager-1] [INFO] [1791381521.373249281] [robotis_controller]: FIRST BULKREAD
+[op3_manager-1] [INFO] [1791381521.400857361] [robotis_controller]: FIRST BULKREAD END
+[op3_manager-1] [WARN] [1791381521.409438107] [robotis_controller]: Real-time timer scheduling unavailable (error=1: Operation not permitted); retrying with normal scheduling.
+[op3_manager-1] [INFO] [1791381538.338009685] [op3_base_module]: Base Module is enabled
+[op3_manager-1] [INFO] [1791381538.338546882] [robotis_controller]: Successfully set control module: base_module
+[op3_manager-1] [INFO] [1791381538.346519186] [op3_base_module]: callServiceSettingModule : result : 1
+[op3_manager-1] [INFO] [1791381538.350837687] [op3_base_module]: [start] send trajectory
+[op3_manager-1] [INFO] [1791381546.360292285] [op3_base_module]: [end] send trajectory
+[op3_manager-1] [INFO] [1791381588.234240658] [op3_base_module]: Base Module is enabled
+[op3_manager-1] [INFO] [1791381588.234282733] [op3_walking_module]: Walking Enable
+[op3_manager-1] [WARN] [1791381588.247026745] [op3_walking_module]: x_offset: -0.015
+[op3_manager-1] [WARN] [1791381588.247048296] [op3_walking_module]: y_offset: 0.005
+[op3_manager-1] [WARN] [1791381588.247051674] [op3_walking_module]: z_offset: 0.04
+[op3_manager-1] [WARN] [1791381588.247055114] [op3_walking_module]: roll_offset: 0
+[op3_manager-1] [WARN] [1791381588.247057446] [op3_walking_module]: pitch_offset: 0
+[op3_manager-1] [WARN] [1791381588.247059702] [op3_walking_module]: yaw_offset: 0
+[op3_manager-1] [WARN] [1791381588.247075278] [op3_walking_module]: hip_pitch_offset: 7
+[op3_manager-1] [WARN] [1791381588.247078574] [op3_walking_module]: period_time: 600
+[op3_manager-1] [WARN] [1791381588.247081181] [op3_walking_module]: dsp_ratio: 0.26
+[op3_manager-1] [WARN] [1791381588.247083918] [op3_walking_module]: step_forward_back_ratio: 0.28
+[op3_manager-1] [WARN] [1791381588.247087844] [op3_walking_module]: foot_height: 0.05
+[op3_manager-1] [WARN] [1791381588.247090674] [op3_walking_module]: swing_right_left: 0.02
+[op3_manager-1] [WARN] [1791381588.247093330] [op3_walking_module]: swing_top_down: 0.005
+[op3_manager-1] [WARN] [1791381588.247095830] [op3_walking_module]: pelvis_offset: 3
+[op3_manager-1] [WARN] [1791381588.247098575] [op3_walking_module]: arm_swing_gain: 0.3
+[op3_manager-1] [WARN] [1791381588.247101053] [op3_walking_module]: balance_hip_roll_gain: 0.42
+[op3_manager-1] [WARN] [1791381588.247103509] [op3_walking_module]: balance_knee_gain: 0.32
+[op3_manager-1] [WARN] [1791381588.247106002] [op3_walking_module]: balance_ankle_roll_gain: 0.7
+[op3_manager-1] [WARN] [1791381588.247108601] [op3_walking_module]: balance_ankle_pitch_gain: 0.85
+[op3_manager-1] [WARN] [1791381588.247111268] [op3_walking_module]: balance : TRUE
+[op3_manager-1] [INFO] [1791382429.849002069] [op3_walking_module]: Walking Disable
+[op3_manager-1] [INFO] [1791382429.849219908] [robotis_controller]: Successfully set control module: base_module
+[op3_manager-1] [INFO] [1791382429.851023093] [op3_base_module]: [start] send trajectory
+[op3_manager-1] [INFO] [1791382429.856522336] [op3_base_module]: callServiceSettingModule : result : 1
+[op3_manager-1] [INFO] [1791382437.857585048] [op3_base_module]: [end] send trajectory
+[op3_manager-1] [INFO] [1791382452.588179873] [op3_base_module]: Base Module is enabled
+[op3_manager-1] [INFO] [1791382452.588223436] [op3_walking_module]: Walking Enable
+[op3_manager-1] [WARN] [1791382452.592965622] [op3_walking_module]: x_offset: -0.015
+[op3_manager-1] [WARN] [1791382452.592996372] [op3_walking_module]: y_offset: 0.005
+[op3_manager-1] [WARN] [1791382452.593005677] [op3_walking_module]: z_offset: 0.04
+[op3_manager-1] [WARN] [1791382452.593017513] [op3_walking_module]: roll_offset: 0
+[op3_manager-1] [WARN] [1791382452.593025091] [op3_walking_module]: pitch_offset: 0
+[op3_manager-1] [WARN] [1791382452.593032529] [op3_walking_module]: yaw_offset: 0
+[op3_manager-1] [WARN] [1791382452.593040660] [op3_walking_module]: hip_pitch_offset: 7
+[op3_manager-1] [WARN] [1791382452.593049370] [op3_walking_module]: period_time: 600
+[op3_manager-1] [WARN] [1791382452.593057434] [op3_walking_module]: dsp_ratio: 0.26
+[op3_manager-1] [WARN] [1791382452.593065693] [op3_walking_module]: step_forward_back_ratio: 0.28
+[op3_manager-1] [WARN] [1791382452.593073957] [op3_walking_module]: foot_height: 0.05
+[op3_manager-1] [WARN] [1791382452.593081804] [op3_walking_module]: swing_right_left: 0.02
+[op3_manager-1] [WARN] [1791382452.593089942] [op3_walking_module]: swing_top_down: 0.005
+[op3_manager-1] [WARN] [1791382452.593098450] [op3_walking_module]: pelvis_offset: 3
+[op3_manager-1] [WARN] [1791382452.593106473] [op3_walking_module]: arm_swing_gain: 0.3
+[op3_manager-1] [WARN] [1791382452.593114172] [op3_walking_module]: balance_hip_roll_gain: 0.42
+[op3_manager-1] [WARN] [1791382452.593122045] [op3_walking_module]: balance_knee_gain: 0.32
+[op3_manager-1] [WARN] [1791382452.593136492] [op3_walking_module]: balance_ankle_roll_gain: 0.7
+[op3_manager-1] [WARN] [1791382452.593145767] [op3_walking_module]: balance_ankle_pitch_gain: 0.85
+[op3_manager-1] [WARN] [1791382452.593152916] [op3_walking_module]: balance : TRUE
+[op3_manager-1] [INFO] [1791383259.465455202] [op3_walking_module]: Walking Disable
+[op3_manager-1] [INFO] [1791383259.465905771] [robotis_controller]: Successfully set control module: base_module
+[op3_manager-1] [INFO] [1791383259.471115294] [op3_base_module]: [start] send trajectory
+[op3_manager-1] [INFO] [1791383259.472586465] [op3_base_module]: callServiceSettingModule : result : 1
+[op3_manager-1] [INFO] [1791383267.486152651] [op3_base_module]: [end] send trajectory
+[op3_manager-1] [INFO] [1791383450.801029567] [robotis_controller]: Successfully set control module: base_module
+[op3_manager-1] [INFO] [1791383450.803421562] [op3_base_module]: [start] send trajectory
+[op3_manager-1] [INFO] [1791383450.808528140] [op3_base_module]: callServiceSettingModule : result : 1
+[op3_manager-1] [INFO] [1791383458.817922237] [op3_base_module]: [end] send trajectory
+[op3_manager-1] [ERROR] [1791383595.686992714] [robotis_controller]: Dynamixel communication lost (result=-3001). Control is paused until the serial port reconnects.

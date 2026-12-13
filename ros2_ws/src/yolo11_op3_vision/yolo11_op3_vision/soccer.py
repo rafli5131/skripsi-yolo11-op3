@@ -16,7 +16,7 @@ import time
 
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from geometry_msgs.msg import Point
 from sensor_msgs.msg import Image, Imu
@@ -93,7 +93,8 @@ class SoccerBridge(Node):
             self.stop_pub = self.create_publisher(String, '/robotis/walking/command', 10)
             self.demo_pub = self.create_publisher(String, '/robotis/demo_command', 10)
             self.create_subscription(Int32, '/thesis_soccer/game_state', self.game_request, 10)
-        self.create_subscription(Image, '/thesis_soccer/image_raw', self.image, qos_profile_sensor_data)
+        self.create_subscription(Image, '/thesis_soccer/image_raw', self.image,
+                                 QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE))
         self.create_subscription(Detection2DArray, '/thesis_soccer/detections', self.detection, 10)
         self.create_subscription(Imu, '/robotis/open_cr/imu', self.imu, qos_profile_sensor_data)
         if getattr(args, 'show', False):
@@ -211,6 +212,7 @@ def main():
     began = time.monotonic()
     reason = 'operator stopped'
     demo = None
+    video_info = None
     def launch(name, command):
         log = (args.output / f'{name}.log').open('x')
         logs.append(log)
@@ -243,6 +245,8 @@ def main():
         launch('detector', [sys.executable, '-m', 'yolo11_op3_vision.detector', '--ros-args',
                '-r', '__node:=thesis_soccer_detector', '-r', '/vision/detections:=/thesis_soccer/detections',
                '-p', f'model_path:={args.model.resolve()}', '-p', 'input_topic:=/thesis_soccer/image_raw',
+               '-p', 'image_qos_reliability:=reliable', '-p', 'image_qos_depth:=1',
+               '-p', f'video_path:={args.output.resolve() / "detections.avi"}',
                '-p', 'publish_debug_image:=true', '-p', 'debug_image_topic:=/thesis_soccer/debug_image',
                '-p', f'evidence_image_path:={args.output.resolve() / "detection.png"}',
                '-p', f'confidence_threshold:={args.confidence}'])
@@ -291,11 +295,19 @@ def main():
             time.sleep(.2)
         for process in reversed(processes):
             terminate(process)
+        video_metadata = args.output / 'detections.video.json'
+        if video_metadata.exists():
+            try:
+                video_info = json.loads(video_metadata.read_text())
+            except (OSError, ValueError):
+                video_info = None
         node.raw.close()
         (args.output / 'session.json').write_text(json.dumps({
             'timestamp_utc': datetime.now(timezone.utc).isoformat(),
             'observe_only': args.observe_only, 'model_path': str(args.model.resolve()),
             'camera_device': args.camera_device, 'elapsed_seconds': time.monotonic()-began,
+            'image_qos_reliability': 'reliable', 'image_qos_depth': 1,
+            'video_evidence': video_info,
             'detection_frames': node.frames, 'ball_frames': node.balls,
             'soccer_started': node.started, 'stop_reason': reason,
             'circle_topic': node.circle_topic, 'actuator_demo_started': demo is not None,
@@ -308,6 +320,8 @@ def main():
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
+    if not video_info or not video_info.get('complete'):
+        raise RuntimeError('Soccer video evidence is missing or incomplete; inspect the detector log')
 
 
 if __name__ == '__main__':

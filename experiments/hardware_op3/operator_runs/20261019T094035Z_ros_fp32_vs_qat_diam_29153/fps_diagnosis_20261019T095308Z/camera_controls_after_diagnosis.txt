@@ -1,0 +1,4 @@
+gain: 255
+auto_exposure: 3 (Aperture Priority Mode)
+exposure_time_absolute: 333
+exposure_dynamic_framerate: 1

@@ -1,0 +1,13 @@
+{
+  "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/video_checks/20261130_ros_two_runs/video/functional_run_01.avi",
+  "timestamps_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/video_checks/20261130_ros_two_runs/video/functional_run_01.timestamps.csv",
+  "started_at_utc": "2026-11-30T07:18:46.114678+00:00",
+  "ended_at_utc": "2026-11-30T07:18:51.167449+00:00",
+  "playback_fps": 10.0,
+  "submitted_frames": 40,
+  "written_frames": 40,
+  "queue_dropped_frames": 0,
+  "complete": true,
+  "error": null,
+  "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+}

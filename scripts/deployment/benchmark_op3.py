@@ -13,6 +13,7 @@ from __future__ import annotations
 import sys as _bootstrap_sys
 from pathlib import Path as _BootstrapPath
 _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[1]))
+_bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2] / 'ros2_ws/src/yolo11_op3_vision'))
 
 import argparse
 import csv
@@ -34,6 +35,9 @@ import psutil
 
 from _shared.op3_model_audit import EXPECTED_CLASSES, lfs_pointer, qat_validation_gate
 from _shared.op3_model_audit import ptq_validation_gate
+from yolo11_op3_vision.video_evidence import VideoEvidence
+from yolo11_op3_vision.preview import PreviewWindow
+from yolo11_op3_vision.thresholds import DEFAULT_GOAL_CONFIDENCE, confidence_mask
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,9 +60,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seconds", type=float, default=60.0, help="Camera duration; stability uses 600 seconds.")
     parser.add_argument("--camera-device", help="Audited V4L2 path such as /dev/video0; required in camera mode.")
     parser.add_argument("--confidence", type=float, default=0.25)
+    parser.add_argument("--goal-confidence", type=float, default=DEFAULT_GOAL_CONFIDENCE)
     parser.add_argument("--iou", type=float, default=0.45)
     parser.add_argument("--resource-interval", type=float, default=0.2)
     parser.add_argument("--show", action="store_true", help="Show camera detections for functional verification only.")
+    parser.add_argument("--no-video", action="store_true", help="Disable annotated camera evidence")
     parser.add_argument("--result-stem", help="Override output filename stem; raw CSV and resource CSV use same stem.")
     parser.add_argument("--output-dir", type=Path, help="Store a fresh comparison without overwriting historical runs.")
     parser.add_argument("--experiment-condition", choices=['diam', 'berjalan', 'unspecified'], default='unspecified')
@@ -138,6 +144,7 @@ def postprocess(
     transform: tuple[float, int, int],
     confidence: float,
     iou: float,
+    goal_confidence: float = DEFAULT_GOAL_CONFIDENCE,
 ) -> list[dict[str, Any]]:
     prediction = np.asarray(output)
     if prediction.ndim == 3:
@@ -156,7 +163,7 @@ def postprocess(
     class_scores = rows[:, 4:]
     class_ids = np.argmax(class_scores, axis=1)
     scores = class_scores[np.arange(len(rows)), class_ids]
-    selected = np.flatnonzero(scores >= confidence)
+    selected = np.flatnonzero(confidence_mask(class_ids, scores, confidence, goal_confidence))
     if selected.size > 3000:
         selected = selected[np.argsort(-scores[selected], kind="stable")[:3000]]
     if not selected.size:
@@ -319,7 +326,7 @@ def main() -> int:
         raise SystemExit(
             f"OpenVINO IR is still a Git LFS pointer, not a materialized model: {model_xml}"
         )
-    if args.confidence < 0 or args.confidence > 1 or args.iou < 0 or args.iou > 1:
+    if not 0 <= args.confidence <= 1 or not 0 <= args.goal_confidence <= 1 or not 0 <= args.iou <= 1:
         raise SystemExit("confidence and IoU thresholds must be in [0,1].")
 
     started = datetime.now(timezone.utc).isoformat()
@@ -366,6 +373,7 @@ def main() -> int:
             (scale, pad_left, pad_top),
             args.confidence,
             args.iou,
+            args.goal_confidence,
         )
         postprocess_ms = (time.perf_counter_ns() - before) / 1e6
         return {
@@ -377,6 +385,17 @@ def main() -> int:
             "finite_output": True,
         }, detections
 
+    if args.result_stem:
+        stem = args.result_stem
+    elif args.mode == "synthetic":
+        stem = "benchmark_fp32" if args.model_kind == "fp32" else f"benchmark_{args.model_kind}"
+    else:
+        stem = "camera_benchmark" if args.model_kind == "fp32" else f"camera_benchmark_{args.model_kind}"
+    output_dir = (args.output_dir or (SERVER_OUTPUT_DIR if stem.startswith("server_benchmark_") else OUTPUT_DIR)).expanduser().resolve()
+    video = None
+    video_result = None
+    stopped_by_user = False
+    preview = PreviewWindow() if args.show else None
     try:
         warmup_done = 0
         while warmup_done < args.warmup:
@@ -389,6 +408,8 @@ def main() -> int:
             one_frame(frame)
             warmup_done += 1
 
+        if capture and not args.no_video:
+            video = VideoEvidence(output_dir / 'video' / f'{stem}.avi')
         sampler = ResourceSampler(args.resource_interval)
         sampler.start()
         rows: list[dict[str, Any]] = []
@@ -441,27 +462,27 @@ def main() -> int:
                     "finite_output": measurement["finite_output"],
                 }
             )
-            if args.show and capture:
-                cv2.imshow("YOLO11n OpenVINO CPU", draw_detections(frame, detections))
-                if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
+            if video is not None:
+                video.submit(frame, detections)
+            if preview is not None:
+                preview.submit(frame, detections)
+                if preview.stop_requested.is_set():
+                    stopped_by_user = True
                     break
         elapsed_s = (time.perf_counter_ns() - run_start) / 1e9
         resource_samples = sampler.stop()
     finally:
+        if video is not None:
+            video_result = video.close()
         if capture:
             capture.release()
-        if args.show:
-            cv2.destroyAllWindows()
+        if preview is not None:
+            preview.close()
 
     if processed == 0:
         raise SystemExit("No frames were processed.")
-    if args.result_stem:
-        stem = args.result_stem
-    elif args.mode == "synthetic":
-        stem = "benchmark_fp32" if args.model_kind == "fp32" else f"benchmark_{args.model_kind}"
-    else:
-        stem = "camera_benchmark" if args.model_kind == "fp32" else f"camera_benchmark_{args.model_kind}"
-    output_dir = (args.output_dir or (SERVER_OUTPUT_DIR if stem.startswith("server_benchmark_") else OUTPUT_DIR)).expanduser().resolve()
+    if video_result is not None and not video_result['complete']:
+        raise RuntimeError(f"Video evidence failed: {video_result['error']}")
     csv_path = output_dir / f"{stem}.csv"
     if args.mode == "synthetic" and stem == "benchmark_fp32":
         resource_name = "resources_fp32.csv"
@@ -535,8 +556,11 @@ def main() -> int:
             "camera_dropped_frames": "unknown (V4L2/OpenCV capture has no source sequence number)" if capture is not None else None,
             "camera_frame_shape": first_frame_shape,
             "confidence_threshold": args.confidence,
+            "goal_confidence_threshold": args.goal_confidence,
             "iou_threshold": args.iou,
             "visualization_enabled": args.show,
+            "stopped_by_user": stopped_by_user,
+            "video_evidence": video_result,
             "resource_sample_interval_seconds": args.resource_interval,
             "compile_time_ms_excluded_from_inference": compile_ms,
         },
@@ -562,7 +586,7 @@ def main() -> int:
     print(f"mode={args.mode} processed={processed} inference mean={inference_mean:.3f} ms p95={timing['inference_ms']['p95']:.3f} ms")
     print(f"inference FPS={report['fps_from_mean_inference_latency']:.2f}; effective FPS={wall_fps:.2f}")
     print(f"CPU mean={resources['process_cpu_percent']['mean']}; RAM peak RSS={resources['rss_bytes']['max']}")
-    return 0
+    return 130 if stopped_by_user else 0
 
 
 if __name__ == "__main__":

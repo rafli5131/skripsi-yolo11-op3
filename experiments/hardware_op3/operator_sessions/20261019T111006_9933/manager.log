@@ -1,0 +1,55 @@
+[INFO] [launch]: All log files can be found below /home/humanoid/.ros/log/2026-10-19-18-10-06-930599-humanoid-NUC12WSHi5-9986
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [op3_manager-1]: process started with pid [9990]
+[INFO] [zmp_node-2]: process started with pid [9991]
+[INFO] [zmp_visualizer-3]: process started with pid [9993]
+[op3_manager-1] [INFO] [1792408207.139410544] [op3_manager]: manager->init
+[op3_manager-1] [INFO] [1792408207.144022520] [op3_manager]: Waiting for U2D2/OpenCR on /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0 (the manager will keep retrying while the robot is off or disconnected).
+[op3_manager-1] [INFO] [1792408207.176377629] [op3_manager]: Dynamixel power enabled through OpenCR.
+[op3_manager-1] [INFO] [1792408207.192787236] [op3_manager]: U2D2/OpenCR connection is ready.
+[op3_manager-1] /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0 added. (baudrate: 2000000)
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  1]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  2]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  3]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  4]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  5]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  6]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  7]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  8]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:  9]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 10]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 11]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 12]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 13]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 14]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 15]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 16]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 17]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 18]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 19]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID: 20]     XM430-W350 added. 
+[op3_manager-1] (/dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FT7W960L-if00-port0) [ID:200]        OPEN-CR added. 
+[op3_manager-1] [ERROR] [1792408207.283250897] [robotis_controller]: JOINT[head_pan] does NOT respond!!
+[zmp_node-2] [INFO] [1792408207.367236356] [zmp_node]: ZMP node started. Waiting for sensor data...
+[zmp_node-2] [INFO] [1792408207.367767840] [zmp_node]: Subscribing to IMU topics: /robotis/open_cr/imu and /robotis_op3/imu
+[zmp_node-2] [INFO] [1792408207.367986633] [zmp_node]: Subscribing to joint state topics: /robotis/present_joint_states and /robotis_op3/joint_states
+[zmp_node-2] [INFO] [1792408207.368187498] [zmp_node]: Subscribing to COM topics: /robotis_op3/com and /robotis_op3/com
+[zmp_visualizer-3] [INFO] [1792408207.415204166] [zmp_visualizer]: ZMP Visualizer Node Initialized
+[zmp_node-2] [WARN] [1792408207.498023440] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1792408207.498995122] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1792408209.597256166] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1792408209.598323452] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1792408211.598069435] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1792408211.599125220] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1792408213.697866239] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1792408213.698916818] [zmp_node]: Waiting for Joint States...
+[zmp_node-2] [WARN] [1792408215.797260437] [zmp_node]: Waiting for IMU data...
+[zmp_node-2] [WARN] [1792408215.798002735] [zmp_node]: Waiting for Joint States...
+[op3_manager-1] [INFO] [1792408217.277311887] [robotis_controller]: Load offsets...
+[op3_manager-1] [INFO] [1792408217.595178770] [op3_action_module]: Action Module speed_ratio: 1.00
+[op3_manager-1] [WARN] [1792408217.607143605] [op3_head_control_module]: Head control - angle unit : 30.000000
+[op3_manager-1] [INFO] [1792408217.647488446] [op3_tuning_module]: parse pose for moving init pose
+[op3_manager-1] [WARN] [1792408217.648277620] [op3_tuning_module]: Get the init gain from Dxl init file
+[op3_manager-1] [INFO] [1792408217.649196793] [robotis_controller]: FIRST BULKREAD
+[op3_manager-1] [INFO] [1792408217.671871191] [robotis_controller]: FIRST BULKREAD END
+[op3_manager-1] [WARN] [1792408217.680391444] [robotis_controller]: Real-time timer scheduling unavailable (error=1: Operation not permitted); retrying with normal scheduling.

@@ -25,6 +25,9 @@ from sensor_msgs.msg import Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2D, Detection2DArray, ObjectHypothesisWithPose
 from .measurement import RunRecorder, temperatures_c
+from .video_evidence import VideoEvidence
+from .preview import PreviewWindow
+from .thresholds import DEFAULT_GOAL_CONFIDENCE, confidence_mask
 
 
 CLASS_NAMES = {0: "ball", 1: "gawang", 2: "robot"}
@@ -94,6 +97,7 @@ def postprocess(
     transform: tuple[float, int, int],
     confidence_threshold: float,
     iou_threshold: float,
+    goal_confidence_threshold: float = DEFAULT_GOAL_CONFIDENCE,
 ) -> list[dict[str, Any]]:
     prediction = np.asarray(output)
     if prediction.ndim == 3:
@@ -110,7 +114,7 @@ def postprocess(
     class_scores = rows[:, 4:]
     class_ids = np.argmax(class_scores, axis=1)
     scores = class_scores[np.arange(len(rows)), class_ids]
-    chosen = np.flatnonzero(scores >= confidence_threshold)
+    chosen = np.flatnonzero(confidence_mask(class_ids, scores, confidence_threshold, goal_confidence_threshold))
     if not chosen.size:
         return []
 
@@ -153,11 +157,12 @@ class Yolo11Op3Vision(Node):
         super().__init__("yolo11_op3_vision")
         self.declare_parameter("model_path", "")
         self.declare_parameter("input_topic", "/image_raw")
-        self.declare_parameter("image_qos_reliability", "best_effort")
-        self.declare_parameter("image_qos_depth", 5)
+        self.declare_parameter("image_qos_reliability", "reliable")
+        self.declare_parameter("image_qos_depth", 1)
         self.declare_parameter("device", "CPU")
         self.declare_parameter("imgsz", 640)
         self.declare_parameter("confidence_threshold", 0.25)
+        self.declare_parameter("goal_confidence_threshold", DEFAULT_GOAL_CONFIDENCE)
         self.declare_parameter("iou_threshold", 0.45)
         self.declare_parameter("publish_debug_image", False)
         self.declare_parameter("debug_image_topic", "/vision/debug_image")
@@ -167,6 +172,8 @@ class Yolo11Op3Vision(Node):
         self.declare_parameter("output_dir", "")
         self.declare_parameter("result_stem", "ros2_benchmark")
         self.declare_parameter("evidence_image_path", "")
+        self.declare_parameter("video_path", "")
+        self.declare_parameter("show_preview", False)
         self.declare_parameter("warmup_camera_frames", 30)
         self.declare_parameter("publish_benchmark", False)
         self.declare_parameter("benchmark_topic", "/vision/benchmark")
@@ -192,7 +199,10 @@ class Yolo11Op3Vision(Node):
         self.device = str(self.get_parameter("device").value).upper()
         self.imgsz = int(self.get_parameter("imgsz").value)
         self.confidence_threshold = float(self.get_parameter("confidence_threshold").value)
+        self.goal_confidence_threshold = float(self.get_parameter("goal_confidence_threshold").value)
         self.iou_threshold = float(self.get_parameter("iou_threshold").value)
+        if not (0 <= self.confidence_threshold <= 1 and 0 <= self.goal_confidence_threshold <= 1 and 0 <= self.iou_threshold <= 1):
+            raise ValueError("Confidence and IoU thresholds must be in [0,1]")
         self.publish_debug_image = bool(self.get_parameter("publish_debug_image").value)
         self.debug_image_topic = str(self.get_parameter("debug_image_topic").value)
         self.benchmark_seconds = float(self.get_parameter("benchmark_seconds").value)
@@ -202,6 +212,10 @@ class Yolo11Op3Vision(Node):
         self.output_dir = Path(output_dir_value).expanduser() if output_dir_value else None
         self.result_stem = str(self.get_parameter("result_stem").value)
         self.evidence_image_path = str(self.get_parameter("evidence_image_path").value)
+        self.video_path = str(self.get_parameter("video_path").value).strip()
+        self.show_preview = bool(self.get_parameter("show_preview").value)
+        if self.show_preview and not os.environ.get("DISPLAY"):
+            raise RuntimeError("Preview requires DISPLAY; connect with ssh -X or disable preview")
         self.warmup_camera_frames = int(self.get_parameter("warmup_camera_frames").value)
         self.publish_benchmark = bool(self.get_parameter("publish_benchmark").value)
         self.benchmark_topic = str(self.get_parameter("benchmark_topic").value)
@@ -290,6 +304,9 @@ class Yolo11Op3Vision(Node):
         self.exceptions = 0
         self.evidence_saved = False
         self.finalized = False
+        self.video = VideoEvidence(Path(self.video_path)) if self.video_path else None
+        self.preview_stopped = False
+        self.preview = PreviewWindow() if self.show_preview else None
 
         if self.benchmark_seconds > 0:
             self.stop_timer = self.create_timer(0.05, self._check_duration)
@@ -414,6 +431,7 @@ class Yolo11Op3Vision(Node):
                 (scale, pad_left, pad_top),
                 self.confidence_threshold,
                 self.iou_threshold,
+                self.goal_confidence_threshold,
             )
             detection_ready = time.perf_counter_ns()
             postprocess_ms = (detection_ready - postprocess_start) / 1e6
@@ -449,12 +467,17 @@ class Yolo11Op3Vision(Node):
                 evidence_path = Path(self.evidence_image_path).expanduser()
                 evidence_path.parent.mkdir(parents=True, exist_ok=True)
                 self.evidence_saved = bool(cv2.imwrite(str(evidence_path), annotated))
+            if self.preview is not None:
+                self.preview.submit(frame, detections)
+                self.preview_stopped = self.preview.stop_requested.is_set()
 
             callback_ms = (time.perf_counter_ns() - callback_start) / 1e6
             header_stamp_ns = int(message.header.stamp.sec) * 1_000_000_000 + int(message.header.stamp.nanosec)
             now_ns = self.get_clock().now().nanoseconds
             delivery_ms = (now_ns - header_stamp_ns) / 1e6 if header_stamp_ns else None
             row.update(callback_end_to_end_ms=callback_ms, camera_header_stamp_ns=header_stamp_ns or None, camera_delivery_ms=delivery_ms)
+            if self.video is not None and (measuring or self.benchmark_seconds == 0):
+                self.video.submit(frame, detections, row['timestamp'])
             if not measuring:
                 self.camera_warmups_done += 1
         except Exception as error:  # Keep the camera callback alive and record failures.
@@ -470,8 +493,10 @@ class Yolo11Op3Vision(Node):
                 self.telemetry_publisher.publish(String(data=json.dumps(telemetry)))
 
     def _check_duration(self) -> bool:
-        if self.run_started is not None and (self.thermal_abort or time.perf_counter() - self.run_started >= self.benchmark_seconds):
-            self.completed = not self.thermal_abort
+        if self.preview is not None and self.preview.stop_requested.is_set():
+            self.preview_stopped = True
+        if self.run_started is not None and (self.thermal_abort or self.preview_stopped or time.perf_counter() - self.run_started >= self.benchmark_seconds):
+            self.completed = not self.thermal_abort and not self.preview_stopped
             self._finalize()
             rclpy.shutdown()
             return True
@@ -499,6 +524,9 @@ class Yolo11Op3Vision(Node):
         self.sample_stop.set()
         if self.sample_thread is not None:
             self.sample_thread.join(timeout=max(1.0, self.resource_interval * 2))
+        video_result = self.video.close() if self.video is not None else None
+        if video_result is not None and not video_result['complete']:
+            self.get_logger().error(f"Video evidence failed: {video_result['error']}")
         if self.recorder is None:
             return
 
@@ -541,6 +569,8 @@ class Yolo11Op3Vision(Node):
             "setup": {
                 "device": "CPU",
                 "imgsz": self.imgsz,
+                "confidence_threshold": self.confidence_threshold,
+                "goal_confidence_threshold": self.goal_confidence_threshold,
                 "batch": 1,
                 "input_topic": self.input_topic,
                 "image_qos_reliability": self.image_qos_reliability,
@@ -552,7 +582,10 @@ class Yolo11Op3Vision(Node):
                 "benchmark_seconds_measured": elapsed,
                 "resource_interval_seconds": self.resource_interval,
                 "publish_debug_image": self.publish_debug_image,
+                "show_preview": self.show_preview,
+                "preview_stopped": self.preview_stopped,
                 "evidence_image_path": self.evidence_image_path or None,
+                "video_evidence": video_result,
             },
             "results": {
                 "frames_received": self.measured_received,
@@ -594,6 +627,8 @@ class Yolo11Op3Vision(Node):
 
     def destroy_node(self):
         self._finalize()
+        if self.preview is not None:
+            self.preview.close()
         return super().destroy_node()
 
 

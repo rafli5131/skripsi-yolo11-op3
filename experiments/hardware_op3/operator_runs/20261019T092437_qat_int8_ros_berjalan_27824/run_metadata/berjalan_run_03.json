@@ -1,0 +1,182 @@
+{
+  "run_id": "run_03",
+  "condition": "berjalan",
+  "completed": true,
+  "thermal_abort": false,
+  "statistics_ddof": 1,
+  "rss_start_bytes": 257384448,
+  "rss_end_bytes": 257581056,
+  "rss_growth_bytes": 196608,
+  "thermal_end_c": [
+    49.0,
+    47.0,
+    40.0
+  ],
+  "timestamp_utc": "2026-10-19T09:26:48.470795+00:00",
+  "git_commit": "a1bab9a7dc00989f86566c2bef2f16bb4bc81388",
+  "hostname": "humanoid-NUC12WSHi5",
+  "cpu_model": "x86_64",
+  "system_ram_total_bytes": 7875010560,
+  "openvino_version": "2026.3.1-22476-759c5a6ab8c-releases/2026/3",
+  "python_version": "3.12.3",
+  "ros_distro": "jazzy",
+  "command": "/home/humanoid/ros2_jazzy/.venv-op3-vision/bin/python /home/humanoid/ros2_jazzy/skripsi-yolo11-op3/ros2_ws/src/yolo11_op3_vision/yolo11_op3_vision/detector.py --ros-args -p model_path:=/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml -p input_topic:=/thesis/image_raw -p output_dir:=/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261019T092437_qat_int8_ros_berjalan_27824 -p result_stem:=berjalan_run_03 -p experiment_condition:=berjalan -p run_id:=run_03 -p benchmark_seconds:=60.0 -p final_experiment:=true -p warmup_camera_frames:=30 -p publish_benchmark:=false -p publish_debug_image:=false",
+  "model": {
+    "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml",
+    "artifact_identity_verification": "not performed; user-provided model path",
+    "size_bytes": 666400,
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output_shape": [
+      1,
+      7,
+      8400
+    ]
+  },
+  "setup": {
+    "device": "CPU",
+    "imgsz": 640,
+    "batch": 1,
+    "input_topic": "/thesis/image_raw",
+    "warmup_inferences": 30,
+    "warmup_camera_frames": 30,
+    "publish_benchmark": false,
+    "benchmark_seconds_requested": 60.0,
+    "benchmark_seconds_measured": 60.02040846099953,
+    "resource_interval_seconds": 0.2,
+    "publish_debug_image": false,
+    "evidence_image_path": null
+  },
+  "results": {
+    "frames_received": 1181,
+    "total_camera_frames_received_including_warmup": 1211,
+    "frames_processed": 1181,
+    "effective_fps": 19.67664050082895,
+    "detection_count": 2362,
+    "exceptions": 0,
+    "total_exceptions_including_warmup": 0,
+    "latency_ms": {
+      "camera_delivery_ms": {
+        "mean": 49.19081830313294,
+        "median": 48.158152,
+        "min": 42.288264,
+        "max": 66.346075,
+        "std": 4.170147288979002,
+        "p50": 48.158152,
+        "p90": 54.431151,
+        "p95": 54.627022,
+        "p99": 56.867760000000004
+      },
+      "image_conversion_ms": {
+        "mean": 0.7162014648602879,
+        "median": 0.74737,
+        "min": 0.330309,
+        "max": 1.338372,
+        "std": 0.2911607954912918,
+        "p50": 0.74737,
+        "p90": 1.047074,
+        "p95": 1.067888,
+        "p99": 1.192773
+      },
+      "preprocess_ms": {
+        "mean": 3.444202254868755,
+        "median": 3.861404,
+        "min": 1.629269,
+        "max": 7.77302,
+        "std": 1.4418078777251822,
+        "p50": 3.861404,
+        "p90": 5.013692,
+        "p95": 5.073027,
+        "p99": 6.6693858000000015
+      },
+      "inference_ms": {
+        "mean": 12.59871267993226,
+        "median": 12.250117,
+        "min": 11.032963,
+        "max": 22.936446,
+        "std": 1.3645287209540935,
+        "p50": 12.250117,
+        "p90": 14.07759,
+        "p95": 14.213235,
+        "p99": 15.444552200000004
+      },
+      "postprocess_ms": {
+        "mean": 0.3377153437764606,
+        "median": 0.334139,
+        "min": 0.313683,
+        "max": 0.734526,
+        "std": 0.025900295269150414,
+        "p50": 0.334139,
+        "p90": 0.342054,
+        "p95": 0.347911,
+        "p99": 0.45068960000000036
+      },
+      "callback_end_to_end_ms": {
+        "mean": 16.609243110922947,
+        "median": 16.78092,
+        "min": 13.243208,
+        "max": 31.317542,
+        "std": 2.771086103750957,
+        "p50": 16.78092,
+        "p90": 19.538844,
+        "p95": 19.749419,
+        "p99": 22.299610600000005
+      },
+      "latency_ms": {
+        "mean": 16.429018380186285,
+        "median": 16.601682,
+        "min": 13.061432,
+        "max": 31.143198,
+        "std": 2.770728066458812,
+        "p50": 16.601682,
+        "p90": 19.361752,
+        "p95": 19.571825,
+        "p99": 22.1211258
+      }
+    },
+    "cpu_percent": {
+      "process": {
+        "mean": 115.75661016949151,
+        "median": 106.8,
+        "min": 59.1,
+        "max": 153.5,
+        "std": 21.37687769611339,
+        "p50": 106.8,
+        "p90": 147.9,
+        "p95": 148.33,
+        "p99": 153.3
+      },
+      "system": {
+        "mean": 7.414576271186442,
+        "median": 7.1,
+        "min": 3.7,
+        "max": 9.6,
+        "std": 1.1953243974257728,
+        "p50": 7.1,
+        "p90": 9.0,
+        "p95": 9.3,
+        "p99": 9.6
+      }
+    },
+    "rss_mib": {
+      "mean": 245.62848252118644,
+      "median": 245.6328125,
+      "min": 245.50390625,
+      "max": 245.6484375,
+      "std": 0.02126466195798236,
+      "p50": 245.6328125,
+      "p90": 245.6484375,
+      "p95": 245.6484375,
+      "p99": 245.6484375
+    },
+    "resource_sample_count": 295
+  },
+  "raw_measurements": {
+    "timing_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261019T092437_qat_int8_ros_berjalan_27824/latency/berjalan_run_03_frames.csv",
+    "resource_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261019T092437_qat_int8_ros_berjalan_27824/resources/berjalan_run_03.csv"
+  }
+}

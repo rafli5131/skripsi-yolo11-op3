@@ -1,0 +1,13 @@
+{
+  "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261130T084256_qat_int8_visual_diam_16523/video/camera_benchmark_qat_int8.avi",
+  "timestamps_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261130T084256_qat_int8_visual_diam_16523/video/camera_benchmark_qat_int8.timestamps.csv",
+  "started_at_utc": "2026-11-30T08:42:59.252191+00:00",
+  "ended_at_utc": "2026-11-30T08:44:59.275356+00:00",
+  "playback_fps": 10.0,
+  "submitted_frames": 1200,
+  "written_frames": 1200,
+  "queue_dropped_frames": 0,
+  "complete": true,
+  "error": null,
+  "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+}

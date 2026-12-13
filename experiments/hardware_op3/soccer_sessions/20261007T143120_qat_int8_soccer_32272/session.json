@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-10-07T14:31:22.825398+00:00",
+  "observe_only": false,
+  "model_path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml",
+  "camera_device": "/dev/video0",
+  "elapsed_seconds": 2.227051855999889,
+  "detection_frames": 1,
+  "ball_frames": 0,
+  "soccer_started": false,
+  "stop_reason": "Show a ball to the camera; fresh ball and IMU required before soccer startup",
+  "circle_topic": "/ball_detector_node/circle_set",
+  "actuator_demo_started": false,
+  "command": [
+    "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/ros2_ws/src/yolo11_op3_vision/yolo11_op3_vision/soccer.py",
+    "--model",
+    "artifacts/openvino/qat_int8/model.xml",
+    "--camera-device",
+    "/dev/video0",
+    "--output",
+    "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/soccer_sessions/20261007T143120_qat_int8_soccer_32272",
+    "--operator-confirmed",
+    "--show"
+  ]
+}

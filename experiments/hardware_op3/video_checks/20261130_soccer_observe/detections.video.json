@@ -1,0 +1,13 @@
+{
+  "path": "/tmp/op3_video_soccer_test_20261130/detections.avi",
+  "timestamps_csv": "/tmp/op3_video_soccer_test_20261130/detections.timestamps.csv",
+  "started_at_utc": "2026-11-30T07:17:17.999018+00:00",
+  "ended_at_utc": "2026-11-30T07:17:26.071606+00:00",
+  "playback_fps": 10.0,
+  "submitted_frames": 67,
+  "written_frames": 67,
+  "queue_dropped_frames": 0,
+  "complete": true,
+  "error": null,
+  "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+}

@@ -1,0 +1,303 @@
+{
+  "command": "/home/humanoid/ros2_jazzy/.venv-op3-vision/bin/python scripts/deployment/benchmark_op3.py --mode camera --model-kind qat_int8 --model-xml artifacts/openvino/qat_int8/model.xml --device CPU --imgsz 640 --warmup 30 --iterations 300 --seconds 120 --experiment-condition diam --output-dir /home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261007T142710_qat_int8_visual_diam_31728 --camera-device /dev/video0 --show",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-1240P",
+  "detection_observations": {
+    "accuracy_metrics": "not computed; live frames have no ground truth",
+    "last_frame": [
+      {
+        "class_id": 0,
+        "class_name": "ball",
+        "confidence": 0.9098084568977356,
+        "x1": 504.852294921875,
+        "x2": 533.2655029296875,
+        "y1": 283.00103759765625,
+        "y2": 313.80316162109375
+      },
+      {
+        "class_id": 2,
+        "class_name": "robot",
+        "confidence": 0.7755372524261475,
+        "x1": 354.589599609375,
+        "x2": 430.7132568359375,
+        "y1": 219.8837890625,
+        "y2": 318.16021728515625
+      }
+    ],
+    "last_frame_count": 2,
+    "mean_per_frame": 1.9941690962099126,
+    "total_over_processed_frames": 1368
+  },
+  "effective_end_to_end_fps": 5.7123361978626015,
+  "experiment_condition": "diam",
+  "experimental_setup": {
+    "batch": 1,
+    "camera_device": "/dev/video0",
+    "camera_dropped_frames": "unknown (V4L2/OpenCV capture has no source sequence number)",
+    "camera_frame_shape": [
+      480,
+      640,
+      3
+    ],
+    "camera_frames_processed": 686,
+    "camera_frames_received": 686,
+    "compile_time_ms_excluded_from_inference": 327.592108,
+    "confidence_threshold": 0.25,
+    "device": "CPU",
+    "duration_measured_seconds": 120.090970881,
+    "duration_requested_seconds": 120.0,
+    "input_resolution": [
+      640,
+      640
+    ],
+    "iou_threshold": 0.45,
+    "iterations_processed": 686,
+    "iterations_requested": null,
+    "mode": "camera",
+    "resource_sample_interval_seconds": 0.2,
+    "visualization_enabled": true,
+    "warmups": 30
+  },
+  "fps_from_mean_inference_latency": 72.13687375519642,
+  "git_branch": "main",
+  "git_commit": "12492beb511de3ab0f6838a8fe185389af4e398b",
+  "hostname": "humanoid-NUC12WSHi5",
+  "input": {
+    "dtype": "f32",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ]
+  },
+  "latency_ms": {
+    "capture_ms": {
+      "max": 46.707682,
+      "mean": 1.7048628177842566,
+      "median": 0.5727455,
+      "min": 0.30166,
+      "p50": 0.5727455,
+      "p90": 0.772594,
+      "p95": 4.110169,
+      "p99": 35.03723044999997,
+      "std": 5.599536864139005
+    },
+    "end_to_end_stage_sum_ms": {
+      "max": 65.170795,
+      "mean": 18.497699826530614,
+      "median": 17.642958,
+      "min": 13.478747,
+      "p50": 17.642958,
+      "p90": 19.3150135,
+      "p95": 21.981924,
+      "p99": 50.732594049999946,
+      "std": 5.625619836858626
+    },
+    "inference_ms": {
+      "max": 16.64452,
+      "mean": 13.86253587026239,
+      "median": 14.006091000000001,
+      "min": 11.342801,
+      "p50": 14.006091000000001,
+      "p90": 14.953739500000001,
+      "p95": 15.1869515,
+      "p99": 15.835750649999996,
+      "std": 0.9684297804951731
+    },
+    "loop_wall_ms": {
+      "max": 65.262376,
+      "mean": 18.576527986880468,
+      "median": 17.7288305,
+      "min": 13.549283,
+      "p50": 17.7288305,
+      "p90": 19.391939999999998,
+      "p95": 22.060903250000003,
+      "p99": 50.81340769999995,
+      "std": 5.62597870327809
+    },
+    "postprocess_ms": {
+      "max": 0.669752,
+      "mean": 0.3249725976676385,
+      "median": 0.314452,
+      "min": 0.168249,
+      "p50": 0.314452,
+      "p90": 0.3577935,
+      "p95": 0.3725295,
+      "p99": 0.48196194999999975,
+      "std": 0.03382338822797108
+    },
+    "preprocess_ms": {
+      "max": 5.487518,
+      "mean": 2.605328540816327,
+      "median": 2.631229,
+      "min": 1.22168,
+      "p50": 2.631229,
+      "p90": 3.245732,
+      "p95": 3.55079125,
+      "p99": 4.482940999999996,
+      "std": 0.6229307505460276
+    }
+  },
+  "model": {
+    "artifact_identity_verification": "not performed; no SHA256 checks",
+    "bin_path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.bin",
+    "bin_size_bytes": 2741080,
+    "kind": "qat_int8",
+    "kind_source": "user-selected model label and path",
+    "xml_path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml",
+    "xml_size_bytes": 666400
+  },
+  "official_minimums_met": false,
+  "openvino_version": "2026.3.1-22476-759c5a6ab8c-releases/2026/3",
+  "output": {
+    "dtype": "f32",
+    "finite": true,
+    "shape": [
+      1,
+      7,
+      8400
+    ]
+  },
+  "python_version": "3.12.3",
+  "raw_measurements_csv": "experiments/hardware_op3/operator_runs/20261007T142710_qat_int8_visual_diam_31728/camera_benchmark_qat_int8.csv",
+  "raw_resource_samples_csv": "experiments/hardware_op3/operator_runs/20261007T142710_qat_int8_visual_diam_31728/resources_camera_benchmark_qat_int8.csv",
+  "resource_summary": {
+    "per_core_cpu_percent": {
+      "mean_by_core": [
+        6.002684563758401,
+        11.87281879194634,
+        8.282718120805393,
+        11.200503355704726,
+        10.049161073825525,
+        8.168288590604044,
+        9.979865771812106,
+        7.4696308724832345,
+        5.281040268456381,
+        4.106711409395972,
+        2.829194630872477,
+        1.7879194630872466,
+        1.3845637583892605,
+        1.181711409395973,
+        1.12734899328859,
+        1.332214765100671
+      ],
+      "p95_by_core": [
+        15.0,
+        23.8,
+        18.2,
+        20.0,
+        19.0,
+        15.0,
+        19.0,
+        15.0,
+        14.3,
+        10.0,
+        10.0,
+        9.1,
+        5.3,
+        5.0,
+        5.0,
+        5.3
+      ],
+      "peak_by_core": [
+        45.0,
+        34.8,
+        60.0,
+        30.0,
+        100.0,
+        23.8,
+        100.0,
+        21.1,
+        22.7,
+        17.4,
+        23.8,
+        15.8,
+        15.8,
+        15.8,
+        20.0,
+        21.1
+      ]
+    },
+    "process_cpu_percent": {
+      "max": 94.2,
+      "mean": 37.03607382550336,
+      "median": 34.8,
+      "min": 0.0,
+      "p50": 34.8,
+      "p90": 64.6,
+      "p95": 64.725,
+      "p99": 79.6,
+      "std": 19.458748934309973
+    },
+    "rss_bytes": {
+      "max": 279273472.0,
+      "mean": 278280446.2818792,
+      "median": 278640640.0,
+      "min": 232329216.0,
+      "p50": 278640640.0,
+      "p90": 279150592.0,
+      "p95": 279224320.0,
+      "p99": 279265280.0,
+      "std": 3872837.304622637
+    },
+    "sample_count": 596,
+    "system_cpu_percent": {
+      "max": 12.3,
+      "mean": 5.82013422818792,
+      "median": 5.7,
+      "min": 0.0,
+      "p50": 5.7,
+      "p90": 7.5,
+      "p95": 8.7,
+      "p99": 11.6,
+      "std": 1.627530754800572
+    },
+    "system_memory_available_bytes": {
+      "max": 2948755456.0,
+      "mean": 2910739490.3624163,
+      "median": 2912264192.0,
+      "min": 2852257792.0,
+      "p50": 2912264192.0,
+      "p90": 2924056576.0,
+      "p95": 2924908544.0,
+      "p99": 2926706073.6,
+      "std": 13279234.148666287
+    },
+    "system_memory_percent": {
+      "max": 63.8,
+      "mean": 63.040436241610735,
+      "median": 63.0,
+      "min": 62.6,
+      "p50": 63.0,
+      "p90": 63.3,
+      "p95": 63.3,
+      "p99": 63.6,
+      "std": 0.1668675406908432
+    },
+    "system_memory_used_bytes": {
+      "max": 4648112128.0,
+      "mean": 4590235689.2348995,
+      "median": 4588773376.0,
+      "min": 4552282112.0,
+      "p50": 4588773376.0,
+      "p90": 4610127872.0,
+      "p95": 4613644288.0,
+      "p99": 4633760972.8,
+      "std": 13240038.58018468
+    },
+    "vms_bytes": {
+      "max": 2490859520.0,
+      "mean": 2488431987.114094,
+      "median": 2490859520.0,
+      "min": 2136940544.0,
+      "p50": 2490859520.0,
+      "p90": 2490859520.0,
+      "p95": 2490859520.0,
+      "p99": 2490859520.0,
+      "std": 24401028.153325472
+    }
+  },
+  "ros_distro": "jazzy",
+  "system_ram_total_bytes": 7875014656,
+  "timestamp_utc": "2026-10-07T14:27:10.277353+00:00"
+}

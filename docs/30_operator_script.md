@@ -31,6 +31,10 @@ FP32 tanpa OpenVINO memakai menu 1/2/3. Menu 4 menggunakan node OpenVINO; script
 
 Hasil baru per model/action/condition disimpan di `experiments/hardware_op3/operator_runs/<timestamp>_<model>_<action>_<condition>_<pid>/`. Raw data final sebelumnya tetap dipertahankan. Visualisasi adalah functional check dan ditandai bukan benchmark resmi. Metadata standalone mencatat kondisi yang dikonfirmasi operator; ROS raw CSV mempunyai condition/run_id.
 
+Pengujian yang menggunakan kamera merekam tampilan kamera dengan kotak deteksi secara otomatis. Untuk benchmark ROS, setiap run memiliki `video/<kondisi>_run_XX.avi` sendiri; benchmark kamera dan visual standalone menyimpan video di `video/`. Soccer dan soccer-observe menyimpan `detections.avi` di direktori sesi masing-masing. Pengujian synthetic tidak memakai kamera sehingga tidak menghasilkan video kamera.
+
+Video AVI menggunakan MJPG dan menampilkan timestamp UTC, nama kelas, dan confidence. Rekaman mengambil sampel hingga 10 frame per detik dari frame yang diproses detektor; ia bukan rekaman seluruh frame kamera dan durasi playback bisa berbeda dari durasi sebenarnya. File `.timestamps.csv` menyimpan waktu setiap frame video, sedangkan `.video.json` mencatat jumlah frame yang ditulis, frame yang tidak masuk antrean, dan status rekaman. Perekaman menambah beban CPU dan disk; FPS efektif dan resource mencerminkan beban tersebut. Pengukuran durasi callback ROS berhenti sebelum frame dimasukkan ke antrean video. Catat bahwa pengukuran dilakukan dengan video dan jangan campur hasilnya dengan protokol lama tanpa rekaman. Gambar kamera robot tidak membuktikan gerak fisik robot dari sudut luar.
+
 Controller yang dijalankan menu 5 berjalan sebagai process terpisah, dengan PID/log di `experiments/hardware_op3/operator_sessions/`. Keluar dari menu menghentikan walking yang dimulai lewat menu, tetapi tidak mematikan manager atau motor. Selama inference/benchmark berjalan di foreground, gunakan terminal kedua untuk stop segera:
 
 ```bash
@@ -52,6 +56,30 @@ bash scripts/run_op3.sh --model non_openvino --action camera --condition berjala
 ```
 
 Nama model CLI: `fp32`, `qat`, `ptq`, `non_openvino`. Set kamera audited dengan `--camera-device /dev/video0` atau `OP3_CAMERA_DEVICE`. Runtime bisa diatur melalui `OP3_PYTHON` dan `OP3_TORCH_PYTHON`; lama visual melalui `OP3_VISUAL_SECONDS` (default 120). Jika memakai sparse checkout, sertakan `ros2_ws` melalui `git sparse-checkout add ros2_ws`.
+
+Benchmark ROS yang memulai `usb_cam` menggunakan QoS gambar **reliable, depth 1** secara default. Pengaturan ini mengurangi kehilangan throughput yang diamati dengan QAT pada `best_effort`, depth 5, dan menjaga antrean tetap pendek. Untuk mengulang protokol lama, tentukan `--image-qos-reliability best_effort --image-qos-depth 5` secara eksplisit; simpan hasilnya terpisah dan jangan gabungkan dengan pengukuran protokol baru. FPS aktual tetap bergantung pada laju kamera dan kondisi pengujian.
+
+Ambang confidence deteksi gawang (`class_id` 1) adalah **0,20**; ambang umum bola dan robot tetap **0,25** pada benchmark. Mode soccer tetap memakai ambang bola sendiri, yaitu 0,40. Pengaturan gawang dicatat dalam protokol dan metadata hasil baru; hasil dengan ambang berbeda perlu dilaporkan sebagai protokol berbeda.
+
+## Enam skenario dengan preview dan rekaman
+
+Jalankan dari sesi `ssh -X`, satu perintah setiap kali. Saat `DISPLAY` tersedia, preview deteksi otomatis aktif untuk benchmark ROS dan kamera. Tampilan memakai proses terpisah dan hanya menampilkan sampel frame; `--no-preview` mematikannya. Tekan `q` atau `Esc` pada jendela untuk menghentikan pengujian sebelum selesai. Preview dan perekaman tetap menambah beban sistem sehingga harus dicatat dalam protokol pengukuran.
+
+Ketiga model pada setiap kondisi di bawah memakai 3 run × 60 detik. ROS memiliki default 3 run; `--runs 3` diperlukan untuk mode kamera. Setiap run menyimpan video sendiri. Setelah selesai, runner menampilkan direktori hasil.
+
+```bash
+# Robot diam
+bash scripts/run_op3.sh --model qat --action ros --condition diam
+bash scripts/run_op3.sh --model fp32 --action ros --condition diam
+bash scripts/run_op3.sh --model non_openvino --action camera --condition diam --runs 3
+
+# Robot bergerak: jalankan hanya setelah operator memulai dan mengonfirmasi gerak
+bash scripts/run_op3.sh --model qat --action ros --condition berjalan
+bash scripts/run_op3.sh --model fp32 --action ros --condition berjalan
+bash scripts/run_op3.sh --model non_openvino --action camera --condition berjalan --runs 3
+```
+
+Label `berjalan` hanya mencatat kondisi yang dikonfirmasi operator; keenam perintah tersebut tidak memulai atau menghentikan gerak. FP32 Ultralytics menggunakan jalur kamera standalone, sedangkan FP32 dan QAT OpenVINO di atas menggunakan ROS. Laju FPS, waktu pipeline, dan resource dari dua jalur ini tidak boleh dinyatakan sebagai perbandingan terkontrol runtime semata. Untuk pengulangan OpenVINO pada jalur yang sama dengan Ultralytics, gunakan `--action camera --runs 3` untuk ketiga model.
 
 Preview perintah tanpa menjalankan inference atau motor:
 
@@ -78,6 +106,8 @@ bash scripts/run_op3.sh --action stop
 Menu 8/shortcut stop mengirim state FINISHED dan stop demo sebelum stop walking bila thesis soccer aktif. Penghentian tidak memutus daya motor. Proses manager yang sudah ada tetap berjalan.
 
 Adapter memakai hanya kelas `0:ball`, confidence minimal 0.4, memilih confidence tertinggi, menormalisasi pusat ke [-1,1], dan mengirim radius pixel sesuai detector existing. Topic deteksi soccer terpisah: `/thesis_soccer/detections`. Game state khusus `/thesis_soccer/game_state` tidak mengirim PLAYING ke GameController kompetisi. Menolak startup jika pemilik kontrol soccer/motion lain terdeteksi. Kamera, deteksi dan IMU harus fresh; setelah aktif, data stale >1.5 detik atau bola hilang >3 detik menghentikan demo. Resume harus menjalankan soccer lagi; tidak otomatis melanjutkan setelah watchdog stop. Tidak ada pencarian bola dengan walking saat bola hilang.
+
+Kamera `usb_cam` dan detektor soccer menggunakan QoS gambar **reliable, depth 1**. Pengujian tanpa gerak dapat dilakukan melalui `soccer_observe`; perubahan laju deteksi ini tidak dengan sendirinya memvalidasi perilaku gerak soccer.
 
 Log kamera/detector/demo, screenshot deteksi, raw adapter `ball_adapter.csv`, dan `session.json` berada di `experiments/hardware_op3/soccer_sessions/<timestamp>_<model>_<action>_<pid>/`. Ini bukti functional integration, bukan benchmark gait atau hasil akurasi dataset. Observe-only memakai `/thesis_soccer/preview/circle_set` dan tidak membuat publisher aktuator maupun menjalankan `op_demo_node`.
 

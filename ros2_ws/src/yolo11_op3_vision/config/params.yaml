@@ -2,9 +2,12 @@ yolo11_op3_vision:
   ros__parameters:
     model_path: ""
     input_topic: "/image_raw"
+    image_qos_reliability: "reliable"
+    image_qos_depth: 1
     device: "CPU"
     imgsz: 640
     confidence_threshold: 0.25
+    goal_confidence_threshold: 0.20
     iou_threshold: 0.45
     publish_debug_image: false
     debug_image_topic: "/vision/debug_image"

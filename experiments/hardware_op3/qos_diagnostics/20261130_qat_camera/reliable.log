@@ -1,0 +1,3 @@
+[INFO] [1796022365.903493818] [yolo11_op3_vision]: OpenVINO 2026.3.1-22476-759c5a6ab8c-releases/2026/3 on CPU; model=/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml; input=/diagnostic_qos/image_raw; output=/vision/detections; image_qos=reliable, depth=1
+[INFO] [1796022366.931226044] [yolo11_op3_vision]: Measurement started: functional/reliable; camera warmup=30
+[INFO] [1796022386.951217038] [yolo11_op3_vision]: ROS benchmark results saved to /tmp/op3_qos_diagnose/run_metadata/functional_reliable.json

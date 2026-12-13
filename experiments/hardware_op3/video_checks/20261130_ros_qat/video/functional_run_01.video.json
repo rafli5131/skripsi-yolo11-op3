@@ -1,0 +1,13 @@
+{
+  "path": "/tmp/op3_video_ros_test_20261130/video/functional_run_01.avi",
+  "timestamps_csv": "/tmp/op3_video_ros_test_20261130/video/functional_run_01.timestamps.csv",
+  "started_at_utc": "2026-11-30T07:16:52.614438+00:00",
+  "ended_at_utc": "2026-11-30T07:17:03.667361+00:00",
+  "playback_fps": 10.0,
+  "submitted_frames": 83,
+  "written_frames": 83,
+  "queue_dropped_frames": 0,
+  "complete": true,
+  "error": null,
+  "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+}

@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-10-19T09:53:14.072644+00:00",
+  "diagnostic_only": true,
+  "command": [
+    "v4l2-ctl",
+    "--device",
+    "/dev/video0",
+    "--stream-mmap=4",
+    "--stream-count=150",
+    "--stream-to=/dev/null",
+    "--verbose"
+  ],
+  "returncode": 0,
+  "wall_seconds": 5.7450162779987295,
+  "timeout_seconds": 20,
+  "camera_control_setters_used": false,
+  "motion_nodes_started": false
+}

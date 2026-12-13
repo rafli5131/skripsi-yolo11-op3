@@ -9,6 +9,7 @@ from __future__ import annotations
 import sys as _bootstrap_sys
 from pathlib import Path as _BootstrapPath
 _bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[1]))
+_bootstrap_sys.path.insert(0, str(_BootstrapPath(__file__).resolve().parents[2] / 'ros2_ws/src/yolo11_op3_vision'))
 
 import argparse
 import csv
@@ -29,6 +30,9 @@ import psutil
 import torch
 import ultralytics
 from ultralytics import YOLO
+from yolo11_op3_vision.video_evidence import VideoEvidence
+from yolo11_op3_vision.preview import PreviewWindow
+from yolo11_op3_vision.thresholds import DEFAULT_GOAL_CONFIDENCE, confidence_mask
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,11 +53,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seconds", type=float, default=60.0)
     parser.add_argument("--camera-device")
     parser.add_argument("--confidence", type=float, default=0.25)
+    parser.add_argument("--goal-confidence", type=float, default=DEFAULT_GOAL_CONFIDENCE)
     parser.add_argument("--iou", type=float, default=0.45)
     parser.add_argument("--resource-interval", type=float, default=0.2)
     parser.add_argument("--evidence-dir", type=Path, default=OUTPUT_DIR / "evidence")
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--show", action="store_true", help="Functional camera visualization; excluded from official benchmark")
+    parser.add_argument("--no-video", action="store_true", help="Disable annotated camera evidence")
     parser.add_argument("--experiment-condition", choices=['diam', 'berjalan', 'unspecified'], default='unspecified')
     return parser.parse_args()
 
@@ -199,7 +205,7 @@ def main() -> int:
         raise SystemExit("Camera mode requires an audited --camera-device path.")
     if args.show and (args.mode != "camera" or not os.environ.get('DISPLAY')):
         raise SystemExit('--show requires camera mode and DISPLAY (use SSH -X)')
-    if not 0 <= args.confidence <= 1 or not 0 <= args.iou <= 1:
+    if not 0 <= args.confidence <= 1 or not 0 <= args.goal_confidence <= 1 or not 0 <= args.iou <= 1:
         raise SystemExit("confidence and IoU thresholds must be in [0,1].")
 
     model_path = args.model.expanduser().resolve()
@@ -230,10 +236,17 @@ def main() -> int:
         capture.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
     def predict(frame: np.ndarray) -> tuple[Any, dict[str, float], list[dict[str, Any]]]:
+        # Ultralytics uses a strict pre-NMS comparison; retain boundary scores
+        # and apply the exact per-class threshold to the resulting boxes below.
+        prefilter_confidence = max(0.0, min(args.confidence, args.goal_confidence) - 1e-7)
         result = model.predict(
             source=frame, imgsz=args.imgsz, batch=1, device=selected_device,
-            conf=args.confidence, iou=args.iou, verbose=False, save=False, show=False, rect=False,
+            conf=prefilter_confidence, iou=args.iou, verbose=False, save=False, show=False, rect=False,
         )[0]
+        if result.boxes is not None:
+            keep = confidence_mask(result.boxes.cls.cpu().numpy(), result.boxes.conf.cpu().numpy(),
+                                   args.confidence, args.goal_confidence)
+            result = result[torch.as_tensor(keep, device=result.boxes.data.device)]
         speed = {key: float(value) for key, value in result.speed.items()}
         if not all(np.isfinite(value) for value in speed.values()):
             raise RuntimeError("Ultralytics reported non-finite stage timing.")
@@ -258,6 +271,10 @@ def main() -> int:
     received = 0
     detection_total = 0
     sampler: ResourceSampler | None = None
+    video = None
+    video_result = None
+    stopped_by_user = False
+    preview = PreviewWindow() if args.show else None
     try:
         warm = 0
         while warm < args.warmup:
@@ -271,6 +288,8 @@ def main() -> int:
             predict(frame)
             warm += 1
 
+        if capture and not args.no_video:
+            video = VideoEvidence(args.output_dir / 'video' / 'camera_benchmark_fp32_pytorch.avi')
         sampler = ResourceSampler(args.resource_interval)
         sampler.start()
         started_ns = time.perf_counter_ns()
@@ -313,22 +332,29 @@ def main() -> int:
                 "detection_count": len(detections),
                 "detections": json.dumps(detections, separators=(",", ":")),
             })
-            if args.show:
-                cv2.imshow('OP3 FP32 PyTorch — without OpenVINO', last_result.plot())
-                if cv2.waitKey(1) & 0xff in (ord('q'), 27):
+            if video is not None:
+                video.submit(frame, detections)
+            if preview is not None:
+                preview.submit(frame, detections)
+                if preview.stop_requested.is_set():
+                    stopped_by_user = True
                     break
         elapsed = (time.perf_counter_ns() - started_ns) / 1e9
         resource_samples = sampler.stop()
     finally:
+        if video is not None:
+            video_result = video.close()
         if capture:
             capture.release()
-        if args.show:
-            cv2.destroyAllWindows()
+        if preview is not None:
+            preview.close()
         if sampler is not None and sampler.thread is not None and sampler.thread.is_alive():
             sampler.stop()
 
     if not rows or last_result is None:
         raise SystemExit("No timed frames completed.")
+    if video_result is not None and not video_result['complete']:
+        raise RuntimeError(f"Video evidence failed: {video_result['error']}")
     prefix = "benchmark_fp32_pytorch" if args.mode == "synthetic" else "camera_benchmark_fp32_pytorch"
     json_path = args.output_dir / f"{prefix}.json"
     csv_path = args.output_dir / f"{prefix}.csv"
@@ -387,10 +413,13 @@ def main() -> int:
             "camera_dropped_frames": "unknown (V4L2/OpenCV capture has no source sequence number)" if capture is not None else None,
             "camera_frame_shape": frame_shape,
             "confidence_threshold": args.confidence,
+            "goal_confidence_threshold": args.goal_confidence,
             "iou_threshold": args.iou,
             "model_load_time_ms_excluded": model_load_ms,
             "resource_sample_interval_seconds": args.resource_interval,
             "visualization_enabled_during_measurement": args.show,
+            "stopped_by_user": stopped_by_user,
+            "video_evidence": video_result,
         },
         "latency_ms": timing,
         "fps_from_mean_inference_latency": 1000.0 / timing["inference_ms"]["mean"] if timing["inference_ms"]["mean"] else None,
@@ -424,7 +453,7 @@ def main() -> int:
     print(f"mean inference={timing['inference_ms']['mean']:.3f} ms, p95={timing['inference_ms']['p95']:.3f} ms")
     print(f"inference FPS={report['fps_from_mean_inference_latency']:.2f}, effective FPS={report['effective_end_to_end_fps']:.2f}")
     print(f"CPU mean={resources['process_cpu_percent']['mean']}, RSS peak={resources['rss_bytes']['max']}")
-    return 0
+    return 130 if stopped_by_user else 0
 
 
 if __name__ == "__main__":

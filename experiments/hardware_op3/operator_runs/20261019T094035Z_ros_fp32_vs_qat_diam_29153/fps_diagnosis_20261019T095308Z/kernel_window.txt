@@ -1,0 +1,1 @@
+Oct 19 09:42:18 humanoid-NUC12WSHi5 kernel: perf: interrupt took too long (3255 > 3191), lowering kernel.perf_event_max_sample_rate to 61000

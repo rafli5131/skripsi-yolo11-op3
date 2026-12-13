@@ -7,9 +7,12 @@ MODEL="qat_int8"
 ACTION=""
 CONDITION="diam"
 DRY_RUN=false
+PREVIEW=auto
+RUNS=""
+SECONDS_PER_RUN=""
 CAMERA_DEVICE="${OP3_CAMERA_DEVICE:-/dev/video0}"
-IMAGE_QOS_RELIABILITY="best_effort"
-IMAGE_QOS_DEPTH=5
+IMAGE_QOS_RELIABILITY="reliable"
+IMAGE_QOS_DEPTH=1
 OV_PYTHON="${OP3_PYTHON:-${REPO_ROOT}/../.venv-op3-vision/bin/python}"
 TORCH_PYTHON="${OP3_TORCH_PYTHON:-${REPO_ROOT}/.cache/hardware_models/pytorch_venv/bin/python}"
 ROS_READY=false
@@ -18,7 +21,9 @@ usage() {
   echo "Usage: bash scripts/run_op3.sh [--model fp32|qat|ptq|non_openvino]"
   echo "       [--action visual|synthetic|camera|ros|manager|init|start|stop|soccer|soccer_observe]"
   echo "       [--condition diam|berjalan] [--camera-device /dev/video0] [--dry-run]"
-  echo "       [--image-qos-reliability best_effort|reliable] [--image-qos-depth N] (ROS only)"
+  echo "       [--image-qos-reliability best_effort|reliable] [--image-qos-depth N] (ROS only; default reliable/1)"
+  echo "       [--runs N] [--seconds N] [--preview|--no-preview] (ROS/camera benchmarks)"
+  echo "Preview is enabled automatically when DISPLAY is set. ROS defaults to 3 runs; camera defaults to 1."
   echo "Without arguments: interactive model and operation menu."
 }
 while [[ $# -gt 0 ]]; do
@@ -30,6 +35,10 @@ while [[ $# -gt 0 ]]; do
     --image-qos-reliability) IMAGE_QOS_RELIABILITY="$2"; shift 2;;
     --image-qos-depth) IMAGE_QOS_DEPTH="$2"; shift 2;;
     --dry-run) DRY_RUN=true; shift;;
+    --preview) PREVIEW=on; shift;;
+    --no-preview) PREVIEW=off; shift;;
+    --runs) RUNS="$2"; shift 2;;
+    --seconds) SECONDS_PER_RUN="$2"; shift 2;;
     --help|-h) usage; exit 0;;
     *) usage >&2; exit 2;;
   esac
@@ -40,6 +49,12 @@ case "${CONDITION}" in diam|berjalan);; *) echo "Condition must be diam or berja
 case "${IMAGE_QOS_RELIABILITY}" in best_effort|reliable);; *) echo "Image QoS must be best_effort or reliable" >&2; exit 2;; esac
 if [[ ! "${IMAGE_QOS_DEPTH}" =~ ^[1-9][0-9]*$ ]]; then
   echo "Image QoS depth must be a positive integer" >&2; exit 2
+fi
+if [[ -n "$RUNS" && ! "$RUNS" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Runs must be a positive integer" >&2; exit 2
+fi
+if [[ -n "$SECONDS_PER_RUN" && ! "$SECONDS_PER_RUN" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Seconds must be a positive integer" >&2; exit 2
 fi
 run() {
   printf 'Command: '; printf '%q ' "$@"; printf '\n'
@@ -122,30 +137,44 @@ execute() {
         confirm "Kondisi aktual robot: ${CONDITION}. Script benchmark hanya mencatat." UKUR || return 1
       fi
       output="${REPO_ROOT}/experiments/hardware_op3/operator_runs/$(date -u +%Y%m%dT%H%M%S)_${MODEL}_${action}_${CONDITION}_$$"
+      local preview_enabled=false
+      if [[ "$PREVIEW" == on || ( "$PREVIEW" == auto && -n "${DISPLAY:-}" ) ]]; then preview_enabled=true; fi
+      if ${preview_enabled} && ! ${DRY_RUN} && [[ -z "${DISPLAY:-}" ]]; then
+        echo "Preview membutuhkan DISPLAY. Hubungkan melalui ssh -X atau gunakan --no-preview." >&2; return 1
+      fi
       if [[ "$action" == ros ]]; then
         if [[ "$MODEL" == fp32_pytorch ]]; then
           echo "FP32 tanpa OpenVINO tersedia pada menu kamera/synthetic/visual; menu ROS memakai OpenVINO." >&2; return 1
         fi
         load_ros || return
+        local ros_args=()
+        if ${preview_enabled}; then ros_args+=(--preview); fi
         run "$OV_PYTHON" scripts/deployment/run_op3_qat_experiments.py \
           --model-kind "$MODEL" --condition "$CONDITION" --operator-confirmed \
           --image-qos-reliability "$IMAGE_QOS_RELIABILITY" --image-qos-depth "$IMAGE_QOS_DEPTH" \
-          --runs 3 --seconds 60 --camera-device "$CAMERA_DEVICE" --output "$output" || return
+          --runs "${RUNS:-3}" --seconds "${SECONDS_PER_RUN:-60}" --camera-device "$CAMERA_DEVICE" --output "$output" "${ros_args[@]}" || return
       else
-        local mode="synthetic" duration=60
+        local mode="synthetic" duration="${SECONDS_PER_RUN:-60}"
         local extra=()
         if [[ "$action" != synthetic ]]; then mode=camera; extra=(--camera-device "$CAMERA_DEVICE"); fi
-        if [[ "$action" == visual ]]; then duration="${OP3_VISUAL_SECONDS:-120}"; extra+=(--show); fi
-        if [[ "$MODEL" == fp32_pytorch ]]; then
-          run "$TORCH_PYTHON" scripts/deployment/benchmark_op3_pytorch.py --mode "$mode" \
-            --model artifacts/checkpoints/fp32/best.pt --device cpu --imgsz 640 \
-            --warmup 30 --iterations 300 --seconds "$duration" --experiment-condition "$CONDITION" --output-dir "$output" \
-            --evidence-dir "$output/evidence" "${extra[@]}" || return
-        else
-          run "$OV_PYTHON" scripts/deployment/benchmark_op3.py --mode "$mode" --model-kind "$MODEL" \
-            --model-xml "artifacts/openvino/${MODEL}/model.xml" --device CPU --imgsz 640 \
-            --warmup 30 --iterations 300 --seconds "$duration" --experiment-condition "$CONDITION" --output-dir "$output" "${extra[@]}" || return
-        fi
+        if [[ "$action" == visual ]]; then duration="${SECONDS_PER_RUN:-${OP3_VISUAL_SECONDS:-120}}"; extra+=(--show)
+        elif [[ "$action" == camera ]] && ${preview_enabled}; then extra+=(--show); fi
+        local camera_runs=1 run_number run_output
+        if [[ "$action" == camera ]]; then camera_runs="${RUNS:-1}"; fi
+        for ((run_number=1; run_number<=camera_runs; run_number++)); do
+          run_output="$output"
+          if ((camera_runs > 1)); then printf -v run_output '%s/run_%02d' "$output" "$run_number"; fi
+          if [[ "$MODEL" == fp32_pytorch ]]; then
+            run "$TORCH_PYTHON" scripts/deployment/benchmark_op3_pytorch.py --mode "$mode" \
+              --model artifacts/checkpoints/fp32/best.pt --device cpu --imgsz 640 \
+              --warmup 30 --iterations 300 --seconds "$duration" --experiment-condition "$CONDITION" --output-dir "$run_output" \
+              --evidence-dir "$run_output/evidence" "${extra[@]}" || return
+          else
+            run "$OV_PYTHON" scripts/deployment/benchmark_op3.py --mode "$mode" --model-kind "$MODEL" \
+              --model-xml "artifacts/openvino/${MODEL}/model.xml" --device CPU --imgsz 640 \
+              --warmup 30 --iterations 300 --seconds "$duration" --experiment-condition "$CONDITION" --output-dir "$run_output" "${extra[@]}" || return
+          fi
+        done
       fi
       if ! ${DRY_RUN}; then echo "Hasil: $output"; fi
       ;;

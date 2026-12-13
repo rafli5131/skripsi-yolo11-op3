@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-11-30T07:17:26.649902+00:00",
+  "observe_only": true,
+  "model_path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml",
+  "camera_device": "/dev/video0",
+  "elapsed_seconds": 11.235409005000065,
+  "image_qos_reliability": "reliable",
+  "image_qos_depth": 1,
+  "video_evidence": {
+    "path": "/tmp/op3_video_soccer_test_20261130/detections.avi",
+    "timestamps_csv": "/tmp/op3_video_soccer_test_20261130/detections.timestamps.csv",
+    "started_at_utc": "2026-11-30T07:17:17.999018+00:00",
+    "ended_at_utc": "2026-11-30T07:17:26.071606+00:00",
+    "playback_fps": 10.0,
+    "submitted_frames": 67,
+    "written_frames": 67,
+    "queue_dropped_frames": 0,
+    "complete": true,
+    "error": null,
+    "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+  },
+  "detection_frames": 241,
+  "ball_frames": 153,
+  "soccer_started": false,
+  "stop_reason": "requested duration finished",
+  "circle_topic": "/thesis_soccer/preview/circle_set",
+  "actuator_demo_started": false,
+  "command": [
+    "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/ros2_ws/src/yolo11_op3_vision/yolo11_op3_vision/soccer.py",
+    "--model",
+    "artifacts/openvino/qat_int8/model.xml",
+    "--camera-device",
+    "/dev/video0",
+    "--output",
+    "/tmp/op3_video_soccer_test_20261130",
+    "--observe-only",
+    "--seconds",
+    "8"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-11-30T07:09:47.820991+00:00",
+  "observe_only": true,
+  "model_path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml",
+  "camera_device": "/dev/video0",
+  "elapsed_seconds": 18.243955002000007,
+  "image_qos_reliability": "reliable",
+  "image_qos_depth": 1,
+  "detection_frames": 450,
+  "ball_frames": 162,
+  "soccer_started": false,
+  "stop_reason": "requested duration finished",
+  "circle_topic": "/thesis_soccer/preview/circle_set",
+  "actuator_demo_started": false,
+  "command": [
+    "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/ros2_ws/src/yolo11_op3_vision/yolo11_op3_vision/soccer.py",
+    "--model",
+    "artifacts/openvino/qat_int8/model.xml",
+    "--camera-device",
+    "/dev/video0",
+    "--output",
+    "/tmp/op3_qos_soccer_check_20261130",
+    "--observe-only",
+    "--seconds",
+    "15"
+  ]
+}
