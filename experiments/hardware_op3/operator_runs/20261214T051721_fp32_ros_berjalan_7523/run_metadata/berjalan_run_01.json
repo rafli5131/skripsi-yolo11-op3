@@ -1,0 +1,201 @@
+{
+  "run_id": "run_01",
+  "condition": "berjalan",
+  "completed": true,
+  "thermal_abort": false,
+  "statistics_ddof": 1,
+  "rss_start_bytes": 267706368,
+  "rss_end_bytes": 275734528,
+  "rss_growth_bytes": 8028160,
+  "thermal_end_c": [
+    81.0,
+    80.0,
+    69.0
+  ],
+  "timestamp_utc": "2026-12-14T05:17:25.169754+00:00",
+  "git_commit": "b58ff76909cd835801ecfe3d889013412c3cc0f8",
+  "hostname": "humanoid-NUC12WSHi5",
+  "cpu_model": "x86_64",
+  "system_ram_total_bytes": 7874973696,
+  "openvino_version": "2026.3.1-22476-759c5a6ab8c-releases/2026/3",
+  "python_version": "3.12.3",
+  "ros_distro": "jazzy",
+  "command": "/home/humanoid/ros2_jazzy/.venv-op3-vision/bin/python /home/humanoid/ros2_jazzy/skripsi-yolo11-op3/ros2_ws/src/yolo11_op3_vision/yolo11_op3_vision/detector.py --ros-args -p model_path:=/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/fp32/model.xml -p input_topic:=/thesis/image_raw -p image_qos_reliability:=reliable -p image_qos_depth:=1 -p goal_confidence_threshold:=0.2 -p output_dir:=/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T051721_fp32_ros_berjalan_7523 -p result_stem:=berjalan_run_01 -p experiment_condition:=berjalan -p run_id:=run_01 -p benchmark_seconds:=60.0 -p final_experiment:=true -p warmup_camera_frames:=30 -p publish_benchmark:=false -p publish_debug_image:=false -p show_preview:=true -p video_path:=/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T051721_fp32_ros_berjalan_7523/video/berjalan_run_01.avi",
+  "model": {
+    "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/fp32/model.xml",
+    "artifact_identity_verification": "not performed; user-provided model path",
+    "size_bytes": 324944,
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output_shape": [
+      1,
+      7,
+      8400
+    ]
+  },
+  "setup": {
+    "device": "CPU",
+    "imgsz": 640,
+    "confidence_threshold": 0.25,
+    "goal_confidence_threshold": 0.2,
+    "batch": 1,
+    "input_topic": "/thesis/image_raw",
+    "image_qos_reliability": "reliable",
+    "image_qos_depth": 1,
+    "warmup_inferences": 30,
+    "warmup_camera_frames": 30,
+    "publish_benchmark": false,
+    "benchmark_seconds_requested": 60.0,
+    "benchmark_seconds_measured": 60.031146861000025,
+    "resource_interval_seconds": 0.2,
+    "publish_debug_image": false,
+    "show_preview": true,
+    "preview_stopped": false,
+    "evidence_image_path": null,
+    "video_evidence": {
+      "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T051721_fp32_ros_berjalan_7523/video/berjalan_run_01.avi",
+      "timestamps_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T051721_fp32_ros_berjalan_7523/video/berjalan_run_01.timestamps.csv",
+      "started_at_utc": "2026-12-14T05:17:24.111220+00:00",
+      "ended_at_utc": "2026-12-14T05:18:25.202556+00:00",
+      "playback_fps": 10.0,
+      "submitted_frames": 600,
+      "written_frames": 600,
+      "queue_dropped_frames": 0,
+      "complete": true,
+      "error": null,
+      "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+    }
+  },
+  "results": {
+    "frames_received": 1792,
+    "total_camera_frames_received_including_warmup": 1822,
+    "frames_processed": 1792,
+    "effective_fps": 29.851170495698042,
+    "detection_count": 2790,
+    "exceptions": 0,
+    "total_exceptions_including_warmup": 0,
+    "latency_ms": {
+      "camera_delivery_ms": {
+        "mean": 71.10798591462053,
+        "median": 68.6677895,
+        "min": 57.839707,
+        "max": 104.331786,
+        "std": 8.766865358846367,
+        "p50": 68.6677895,
+        "p90": 85.00498610000001,
+        "p95": 89.35802399999999,
+        "p99": 93.62922696
+      },
+      "image_conversion_ms": {
+        "mean": 0.37217450390625,
+        "median": 0.3205845,
+        "min": 0.196514,
+        "max": 3.329407,
+        "std": 0.15380125274201384,
+        "p50": 0.3205845,
+        "p90": 0.5936126,
+        "p95": 0.62710165,
+        "p99": 0.7129583799999998
+      },
+      "preprocess_ms": {
+        "mean": 2.13716148828125,
+        "median": 1.854954,
+        "min": 1.466312,
+        "max": 6.75812,
+        "std": 0.6034305649643029,
+        "p50": 1.854954,
+        "p90": 2.924293,
+        "p95": 3.1552488,
+        "p99": 3.932759869999997
+      },
+      "inference_ms": {
+        "mean": 28.920133906249998,
+        "median": 28.401835,
+        "min": 25.590221,
+        "max": 53.147577,
+        "std": 2.534615054731056,
+        "p50": 28.401835,
+        "p90": 30.4733915,
+        "p95": 31.801423149999994,
+        "p99": 43.29645899999999
+      },
+      "postprocess_ms": {
+        "mean": 0.43468614676339284,
+        "median": 0.4029815,
+        "min": 0.215866,
+        "max": 1.233809,
+        "std": 0.07947312762628474,
+        "p50": 0.4029815,
+        "p90": 0.5546637,
+        "p95": 0.56933005,
+        "p99": 0.6363073299999996
+      },
+      "callback_end_to_end_ms": {
+        "mean": 31.771681639508927,
+        "median": 31.2556085,
+        "min": 28.594428,
+        "max": 56.042991,
+        "std": 2.599979075604079,
+        "p50": 31.2556085,
+        "p90": 33.544437699999996,
+        "p95": 34.777813849999994,
+        "p99": 45.685680119999994
+      },
+      "latency_ms": {
+        "mean": 31.53678741685268,
+        "median": 31.020698,
+        "min": 28.383998,
+        "max": 55.627742,
+        "std": 2.595959376251546,
+        "p50": 31.020698,
+        "p90": 33.2994222,
+        "p95": 34.55121335,
+        "p99": 45.37542613999999
+      }
+    },
+    "cpu_percent": {
+      "process": {
+        "mean": 827.23265993266,
+        "median": 828.8,
+        "min": 749.6,
+        "max": 883.8,
+        "std": 24.96451489713958,
+        "p50": 828.8,
+        "p90": 858.54,
+        "p95": 863.0,
+        "p99": 877.412
+      },
+      "system": {
+        "mean": 54.19191919191919,
+        "median": 54.3,
+        "min": 49.2,
+        "max": 58.6,
+        "std": 1.7321489212362442,
+        "p50": 54.3,
+        "p90": 56.3,
+        "p95": 56.7,
+        "p99": 57.808
+      }
+    },
+    "rss_mib": {
+      "mean": 270.9661195286195,
+      "median": 271.109375,
+      "min": 263.01171875,
+      "max": 271.77734375,
+      "std": 0.9544532001349988,
+      "p50": 271.109375,
+      "p90": 271.1953125,
+      "p95": 271.67421875,
+      "p99": 271.77734375
+    },
+    "resource_sample_count": 297
+  },
+  "raw_measurements": {
+    "timing_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T051721_fp32_ros_berjalan_7523/latency/berjalan_run_01_frames.csv",
+    "resource_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T051721_fp32_ros_berjalan_7523/resources/berjalan_run_01.csv"
+  }
+}

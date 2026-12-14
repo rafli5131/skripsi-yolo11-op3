@@ -1,0 +1,13 @@
+{
+  "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T052049_fp32_pytorch_camera_berjalan_8015/run_02/video/camera_benchmark_fp32_pytorch.avi",
+  "timestamps_csv": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/hardware_op3/operator_runs/20261214T052049_fp32_pytorch_camera_berjalan_8015/run_02/video/camera_benchmark_fp32_pytorch.timestamps.csv",
+  "started_at_utc": "2026-12-14T05:21:59.361659+00:00",
+  "ended_at_utc": "2026-12-14T05:22:59.386124+00:00",
+  "playback_fps": 10.0,
+  "submitted_frames": 600,
+  "written_frames": 600,
+  "queue_dropped_frames": 0,
+  "complete": true,
+  "error": null,
+  "note": "Sampled frames; use timestamps for actual timing. Recording adds workload."
+}
