@@ -19,36 +19,37 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Use a Python runtime that has both ROS 2 Jazzy Python modules and OpenVINO installed. Choose `model_path` from the canonical `artifacts/openvino/{fp32,ptq_int8,qat_int8}/model.xml` locations after the Git LFS files are available. The node rejects unresolved LFS pointer files and requires the paired BIN.
+Use a Python runtime that has both ROS 2 Jazzy Python modules and OpenVINO installed. Choose `model_path` from the canonical `artifacts/openvino/{fp32,qat_int8}/model.xml` locations after the Git LFS files are available. The node rejects unresolved LFS pointer files and requires the paired BIN.
 
-Example functional run, with an image publisher already publishing `/image_raw`:
+Example functional run, with an image publisher already publishing `/thesis/image_raw`:
 
 ```bash
 ros2 launch yolo11_op3_vision detector.launch.py \
-  model_path:=/path/to/skripsi-yolo11-op3/artifacts/openvino/fp32/model.xml \
-  input_topic:=/image_raw \
+  model_path:=/path/to/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml \
+  input_topic:=/thesis/image_raw \
   python_prefix:=/path/to/openvino-enabled-venv/bin/python
 ```
 
-Example 60-second ROS benchmark with an optional evidence frame:
+Example 60-second ROS benchmark:
 
 ```bash
 ros2 launch yolo11_op3_vision detector.launch.py \
-  model_path:=/path/to/skripsi-yolo11-op3/artifacts/openvino/fp32/model.xml \
-  input_topic:=/image_raw benchmark_seconds:=60 \
+  model_path:=/path/to/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml \
+  input_topic:=/thesis/image_raw benchmark_seconds:=60 \
   python_prefix:=/path/to/openvino-enabled-venv/bin/python \
-  output_dir:=/path/to/skripsi-yolo11-op3/experiments/hardware_op3 \
-  result_stem:=ros2_benchmark_fp32_openvino \
-  evidence_image_path:=/path/to/skripsi-yolo11-op3/experiments/hardware_op3/evidence/live_detection_ros2_fp32.png
+  output_dir:=/path/to/skripsi-yolo11-op3/experiments/06_op3_diam_dan_bergerak \
+  result_stem:=ros2_benchmark_qat_int8
 ```
 
 ## Final measurement runner
 
-From the repository root:
+From the repository root, use the unified operator script `scripts/run_op3.sh`:
 
 ```bash
-bash scripts/run_op3_qat_measurements.sh --condition diam --operator-confirmed --runs 3 --seconds 60 --camera-device /dev/video0 --output experiments/hardware_op3/new_qat_run
-python3 scripts/deployment/build_op3_thesis_tables.py --root experiments/hardware_op3/new_qat_run
+bash scripts/run_op3.sh --model qat --action ros --condition diam
+bash scripts/run_op3.sh --model qat --action ros --condition berjalan
+bash scripts/run_op3.sh --model fp32 --action ros --condition diam
+bash scripts/run_op3.sh --model fp32 --action ros --condition berjalan
 ```
 
 For later walking measurements replace `diam` with `berjalan` only after the operator starts walking and confirms the actual condition. The runner sends no motion commands. Camera device must be audited first; protocol is frozen across conditions and existing raw data is never overwritten. The runner defaults to RELIABLE/depth 1 for its own `usb_cam` publisher. To reproduce the historical protocol, explicitly pass `--image-qos-reliability best_effort --image-qos-depth 5` and use a separate output directory; do not mix results from different QoS profiles. If `--output` is omitted, the legacy default directory is used and an existing incompatible protocol will be rejected.

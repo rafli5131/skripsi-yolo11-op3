@@ -6,7 +6,7 @@ backward, dan optimizer step berjalan. Tahap ini bukan training final dan
 tidak menggunakan VAL/TEST untuk pemilihan model.
 
 Output:
-- `experiments/debug/qat_compatibility_probe.json`
+- `archive/experiments_unused/debug_dan_smoke/qat_compatibility_probe.json`
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ from ultralytics.data import build_yolo_dataset
 
 
 CHECKPOINT_RELATIVE = Path("artifacts/checkpoints/fp32/best.pt")
-REPORT_RELATIVE = Path("experiments/debug/qat_compatibility_probe.json")
+REPORT_RELATIVE = Path("archive/experiments_unused/debug_dan_smoke/qat_compatibility_probe.json")
 
 
 class ProbeStop(RuntimeError):

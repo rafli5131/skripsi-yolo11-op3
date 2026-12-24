@@ -76,7 +76,7 @@ def main():
     if args.preview and not os.environ.get('DISPLAY'):
         parser.error('--preview requires DISPLAY; connect with ssh -X')
     args.model = args.model or ROOT/f'artifacts/openvino/{args.model_kind}/model.xml'
-    args.output = args.output or ROOT/'experiments/hardware_op3'/('final_qat' if args.model_kind == 'qat_int8' else f'ros2_{args.model_kind}')
+    args.output = args.output or ROOT/'experiments/06_op3_diam_dan_bergerak'/('final_qat' if args.model_kind == 'qat_int8' else f'ros2_{args.model_kind}')
     functional = args.condition == 'functional'
     if args.condition in ('diam', 'berjalan') and not args.operator_confirmed:
         parser.error('Confirm actual robot condition with --operator-confirmed; this script never moves the robot')

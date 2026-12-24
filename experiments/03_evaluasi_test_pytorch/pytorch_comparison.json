@@ -1,0 +1,213 @@
+{
+  "status": "passed",
+  "created_at": "2026-12-24T04:56:56.423637+00:00",
+  "comparison_type": "native PyTorch FP32 vs native NNCF-QAT PyTorch",
+  "split": "TEST (frozen existing reports; no re-evaluation)",
+  "images": 592,
+  "annotations": 734,
+  "class_mapping": {
+    "0": "ball",
+    "1": "gawang",
+    "2": "robot"
+  },
+  "source_reports": {
+    "FP32 PyTorch": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\experiments\\final_test\\fp32_test_metrics.json",
+    "QAT PyTorch": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\experiments\\final_test\\qat_test_metrics.json"
+  },
+  "checkpoint_metadata": {
+    "FP32 PyTorch": {
+      "path": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\artifacts\\checkpoints\\fp32\\best.pt",
+      "bytes": 5481875
+    },
+    "QAT PyTorch": {
+      "path": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\artifacts\\checkpoints\\qat\\qat_best.pt",
+      "bytes": 43041550
+    }
+  },
+  "overall_rows": [
+    {
+      "metric": "precision",
+      "FP32 PyTorch": 0.9313469051335113,
+      "QAT PyTorch": 0.8670689796323554,
+      "absolute_delta": -0.06427792550115585,
+      "relative_delta_percent": -6.901609394615578
+    },
+    {
+      "metric": "recall",
+      "FP32 PyTorch": 0.9505716686969364,
+      "QAT PyTorch": 0.933102550909993,
+      "absolute_delta": -0.01746911778694349,
+      "relative_delta_percent": -1.8377486266648912
+    },
+    {
+      "metric": "F1",
+      "FP32 PyTorch": 0.9408610915046441,
+      "QAT PyTorch": 0.8988746494242401,
+      "absolute_delta": -0.04198644208040403,
+      "relative_delta_percent": -4.462554829773911
+    },
+    {
+      "metric": "mAP50",
+      "FP32 PyTorch": 0.9642317504749923,
+      "QAT PyTorch": 0.9539288156820862,
+      "absolute_delta": -0.010302934792906115,
+      "relative_delta_percent": -1.068512293629697
+    },
+    {
+      "metric": "mAP50-95",
+      "FP32 PyTorch": 0.7799081629168894,
+      "QAT PyTorch": 0.6573428004089821,
+      "absolute_delta": -0.12256536250790728,
+      "relative_delta_percent": -15.71535833776988
+    }
+  ],
+  "timing_rows": [
+    {
+      "metric": "Latency (ms/image; diagnostic GPU)",
+      "FP32 PyTorch": 2.8222381527460105,
+      "QAT PyTorch": 13.805565932400626,
+      "absolute_delta": 10.983327779654616,
+      "relative_delta_percent": 389.17083482015664
+    },
+    {
+      "metric": "FPS (derived; diagnostic GPU)",
+      "FP32 PyTorch": 354.32870859144526,
+      "QAT PyTorch": 72.43455320097202,
+      "absolute_delta": -281.89415539047326,
+      "relative_delta_percent": -79.5572440379106
+    }
+  ],
+  "per_class_rows": [
+    {
+      "metric": "precision",
+      "FP32 PyTorch": 0.9722085387628167,
+      "QAT PyTorch": 0.9049849979418054,
+      "absolute_delta": -0.06722354082101123,
+      "relative_delta_percent": -6.914518659397551,
+      "class": "ball"
+    },
+    {
+      "metric": "recall",
+      "FP32 PyTorch": 0.9879518072289156,
+      "QAT PyTorch": 0.9759036144578314,
+      "absolute_delta": -0.012048192771084265,
+      "relative_delta_percent": -1.2195121951219439,
+      "class": "ball"
+    },
+    {
+      "metric": "F1",
+      "FP32 PyTorch": 0.9800169509991293,
+      "QAT PyTorch": 0.9391073184230326,
+      "absolute_delta": -0.0409096325760967,
+      "relative_delta_percent": -4.174380099690035,
+      "class": "ball"
+    },
+    {
+      "metric": "mAP50",
+      "FP32 PyTorch": 0.9847619047619048,
+      "QAT PyTorch": 0.9763016526420081,
+      "absolute_delta": -0.00846025211989676,
+      "relative_delta_percent": -0.859116511208085,
+      "class": "ball"
+    },
+    {
+      "metric": "mAP50-95",
+      "FP32 PyTorch": 0.9129888910112578,
+      "QAT PyTorch": 0.7334225983050375,
+      "absolute_delta": -0.17956629270622027,
+      "relative_delta_percent": -19.667960308621772,
+      "class": "ball"
+    },
+    {
+      "metric": "precision",
+      "FP32 PyTorch": 0.8469513872455595,
+      "QAT PyTorch": 0.8902276304719648,
+      "absolute_delta": 0.04327624322640533,
+      "relative_delta_percent": 5.109649016237824,
+      "class": "gawang"
+    },
+    {
+      "metric": "recall",
+      "FP32 PyTorch": 0.8853383458646616,
+      "QAT PyTorch": 0.8458646616541353,
+      "absolute_delta": -0.03947368421052633,
+      "relative_delta_percent": -4.4585987261146505,
+      "class": "gawang"
+    },
+    {
+      "metric": "F1",
+      "FP32 PyTorch": 0.8657195455005953,
+      "QAT PyTorch": 0.8674793348942955,
+      "absolute_delta": 0.0017597893937002507,
+      "relative_delta_percent": 0.20327476754410886,
+      "class": "gawang"
+    },
+    {
+      "metric": "mAP50",
+      "FP32 PyTorch": 0.9233522694330923,
+      "QAT PyTorch": 0.923364773444001,
+      "absolute_delta": 1.2504010908687135e-05,
+      "relative_delta_percent": 0.0013541972357271818,
+      "class": "gawang"
+    },
+    {
+      "metric": "mAP50-95",
+      "FP32 PyTorch": 0.568273217075351,
+      "QAT PyTorch": 0.5322794251783756,
+      "absolute_delta": -0.03599379189697538,
+      "relative_delta_percent": -6.333888491563862,
+      "class": "gawang"
+    },
+    {
+      "metric": "precision",
+      "FP32 PyTorch": 0.9748807893921577,
+      "QAT PyTorch": 0.8059943104832958,
+      "absolute_delta": -0.16888647890886188,
+      "relative_delta_percent": -17.32380827959112,
+      "class": "robot"
+    },
+    {
+      "metric": "recall",
+      "FP32 PyTorch": 0.978424852997232,
+      "QAT PyTorch": 0.9775393766180122,
+      "absolute_delta": -0.0008854763792198739,
+      "relative_delta_percent": -0.09050019288730995,
+      "class": "robot"
+    },
+    {
+      "metric": "F1",
+      "FP32 PyTorch": 0.9766496060330314,
+      "QAT PyTorch": 0.88351701066889,
+      "absolute_delta": -0.09313259536414142,
+      "relative_delta_percent": -9.535927193216066,
+      "class": "robot"
+    },
+    {
+      "metric": "mAP50",
+      "FP32 PyTorch": 0.9845810772299799,
+      "QAT PyTorch": 0.9621200209602497,
+      "absolute_delta": -0.022461056269730162,
+      "relative_delta_percent": -2.2812805150513444,
+      "class": "robot"
+    },
+    {
+      "metric": "mAP50-95",
+      "FP32 PyTorch": 0.8584623806640591,
+      "QAT PyTorch": 0.7063263777435327,
+      "absolute_delta": -0.15213600292052643,
+      "relative_delta_percent": -17.721918437805325,
+      "class": "robot"
+    }
+  ],
+  "limitations": [
+    "Timing is diagnostic GPU timing from the existing evaluator, not a ROBOTIS OP3 deployment benchmark.",
+    "CPU utilization and RAM were not measured.",
+    "This report does not assess QAT PyTorch to OpenVINO numerical equivalence."
+  ],
+  "outputs": {
+    "json": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\experiments\\final_test\\pytorch_comparison.json",
+    "csv": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\experiments\\final_test\\pytorch_comparison.csv",
+    "markdown": "C:\\Users\\rafli\\OneDrive\\Skripsi\\skripsi-yolo11-op3\\experiments\\final_test\\pytorch_comparison.md"
+  },
+  "statement": "No training, calibration, PTQ, OpenVINO conversion, or new TEST evaluation was performed."
+}

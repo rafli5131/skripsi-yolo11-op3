@@ -28,8 +28,8 @@ ros2_ws/install/
 ros2_ws/log/
 
 # Dataset payloads and generated experiment outputs
-data/raw/
-logs/
-runs/
-wandb/
-weights/
+/data/raw/
+/logs/
+/runs/
+/wandb/
+/weights/

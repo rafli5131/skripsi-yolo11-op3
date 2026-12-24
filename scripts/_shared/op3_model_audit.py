@@ -10,7 +10,7 @@ from typing import Any
 
 EXPECTED_CLASSES = {"0": "ball", "1": "gawang", "2": "robot"}
 RELATIVE_MAE_LIMIT = 0.01
-PTQ_XML_RELATIVE_PATH = Path("experiments/ptq/backend_models/ptq_openvino_model/model.xml")
+PTQ_XML_RELATIVE_PATH = Path("archive/ptq_comparator/experiments_ptq/backend_models/ptq_openvino_model/model.xml")
 
 
 def read_json(path: Path) -> dict[str, Any] | None:
@@ -78,7 +78,7 @@ def qat_validation_gate(root: Path) -> dict[str, Any]:
 
     selection_candidates = [
         root / "artifacts/checkpoints/qat/selection_manifest.json",
-        root / "experiments/qat/qat_best_search/selection_manifest.json",
+        root / "experiments/02_seleksi_qat/selection_manifest.json",
     ]
     selection_path = next((path for path in selection_candidates if path.is_file()), None)
     selection = read_json(selection_path) if selection_path else None
@@ -205,8 +205,8 @@ diagnostic.get("calibration occurred") is False
 
 def ptq_validation_gate(root: Path, model_xml: Path | None = None) -> dict[str, Any]:
     """Validate the repository's existing PTQ comparator without calibrating or exporting anything."""
-    manifest = read_json(root / "experiments/ptq/manifest.json") or {}
-    comparison = read_json(root / "experiments/ptq/comparison.json") or {}
+    manifest = read_json(root / "archive/ptq_comparator/experiments_ptq/manifest.json") or {}
+    comparison = read_json(root / "archive/ptq_comparator/experiments_ptq/comparison.json") or {}
     fp32_manifest = read_json(root / "artifacts/checkpoints/fp32/manifest.json") or {}
     fp32_checkpoint = root / "artifacts/checkpoints/fp32/best.pt"
     artifact_record = manifest.get("PTQ artifact", {})

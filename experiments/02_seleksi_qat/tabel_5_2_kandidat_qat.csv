@@ -1,0 +1,6 @@
+kandidat,nama_run,lr0,lrf,epochs,range_init_samples,val_precision_pct,val_recall_pct,val_mAP50_pct,val_mAP50_95_pct,terpilih
+C1,qat_lr1e5_r128_e10,1e-05,0.2,10,128,87.375,92.505,95.956,65.397,Tidak
+C2,qat_lr3e5_r128_e10,3e-05,0.2,10,128,87.099,93.337,95.91,65.652,Tidak
+C3,qat_lr5e5_r256_e15,5e-05,0.1,15,256,85.632,94.459,96.046,66.34,Tidak
+C4,qat_lr1e4_r256_e15,0.0001,0.1,15,256,85.629,94.475,96.072,66.472,Ya (Epoch 5)
+C5,qat_lr3e5_r512_e20,3e-05,0.1,20,512,86.098,94.171,96.093,65.898,Tidak

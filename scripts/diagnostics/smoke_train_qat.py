@@ -65,7 +65,7 @@ from diagnostics.probe_qat_compatibility import (  # noqa: E402
 
 
 CHECKPOINT_RELATIVE = Path("artifacts/checkpoints/fp32/best.pt")
-SMOKE_RELATIVE = Path("experiments/debug/qat_smoke")
+SMOKE_RELATIVE = Path("archive/experiments_unused/debug_dan_smoke/qat_smoke")
 DEFAULT_TRAIN_IMAGES = Path("data/raw/advance_vision_human/train/images")
 DEFAULT_VAL_IMAGES = Path("data/raw/advance_vision_human/valid/images")
 

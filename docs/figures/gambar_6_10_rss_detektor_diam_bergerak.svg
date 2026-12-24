@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" style="font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff;">
+  <title>Gambar 6.10 Perbandingan Penggunaan Memori Fisik (RSS) Proses Detektor</title>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="380.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1a1a">Gambar 6.10 Perbandingan Penggunaan Memori Fisik (RSS) Proses Detektor</text>
+  <text x="380.0" y="48" text-anchor="middle" font-size="12" fill="#555555">Resident Set Size (MB desimal) proses detektor pada kondisi robot diam dan bergerak — Tabel 6.10</text>
+  <rect x="78" y="60" width="14" height="14" rx="2" fill="#4C78A8"/>
+  <text x="98" y="71" font-size="12" fill="#222222">FP32 Ultralytics</text>
+  <rect x="224.4" y="60" width="14" height="14" rx="2" fill="#F58518"/>
+  <text x="244.4" y="71" font-size="12" fill="#222222">FP32 OpenVINO</text>
+  <rect x="348.6" y="60" width="14" height="14" rx="2" fill="#2B8CBE"/>
+  <text x="368.6" y="71" font-size="12" fill="#222222">QAT INT8 OpenVINO</text>
+  <line x1="78" y1="358.0" x2="728" y2="358.0" stroke="#cccccc" stroke-width="1"/>
+  <text x="68" y="362.0" text-anchor="end" font-size="11" fill="#444444">0</text>
+  <line x1="78" y1="312.7" x2="728" y2="312.7" stroke="#eeeeee" stroke-width="1"/>
+  <text x="68" y="316.7" text-anchor="end" font-size="11" fill="#444444">75</text>
+  <line x1="78" y1="267.3" x2="728" y2="267.3" stroke="#eeeeee" stroke-width="1"/>
+  <text x="68" y="271.3" text-anchor="end" font-size="11" fill="#444444">150</text>
+  <line x1="78" y1="222.0" x2="728" y2="222.0" stroke="#eeeeee" stroke-width="1"/>
+  <text x="68" y="226.0" text-anchor="end" font-size="11" fill="#444444">225</text>
+  <line x1="78" y1="176.7" x2="728" y2="176.7" stroke="#eeeeee" stroke-width="1"/>
+  <text x="68" y="180.7" text-anchor="end" font-size="11" fill="#444444">300</text>
+  <line x1="78" y1="131.3" x2="728" y2="131.3" stroke="#eeeeee" stroke-width="1"/>
+  <text x="68" y="135.3" text-anchor="end" font-size="11" fill="#444444">375</text>
+  <line x1="78" y1="86.0" x2="728" y2="86.0" stroke="#eeeeee" stroke-width="1"/>
+  <text x="68" y="90.0" text-anchor="end" font-size="11" fill="#444444">450</text>
+  <line x1="78" y1="86" x2="78" y2="358" stroke="#888888" stroke-width="1.2"/>
+  <line x1="78" y1="358" x2="728" y2="358" stroke="#555555" stroke-width="1.2"/>
+  <text x="22" y="222.0" text-anchor="middle" font-size="12" font-weight="600" fill="#333333" transform="rotate(-90 22 222.0)">RSS Proses Detektor (MB)</text>
+  <rect x="150.5" y="117.6" width="56.0" height="240.4" rx="2" fill="#4C78A8"/>
+  <text x="178.5" y="111.6" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">397,80</text>
+  <rect x="212.5" y="188.3" width="56.0" height="169.7" rx="2" fill="#F58518"/>
+  <text x="240.5" y="182.3" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">280,78</text>
+  <rect x="274.5" y="196.8" width="56.0" height="161.2" rx="2" fill="#2B8CBE"/>
+  <text x="302.5" y="190.8" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">266,71</text>
+  <text x="240.5" y="380" text-anchor="middle" font-size="12" font-weight="600" fill="#222222">Kondisi Robot Diam</text>
+  <rect x="475.5" y="119.6" width="56.0" height="238.4" rx="2" fill="#4C78A8"/>
+  <text x="503.5" y="113.6" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">394,38</text>
+  <rect x="537.5" y="186.4" width="56.0" height="171.6" rx="2" fill="#F58518"/>
+  <text x="565.5" y="180.4" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">283,94</text>
+  <rect x="599.5" y="197.2" width="56.0" height="160.8" rx="2" fill="#2B8CBE"/>
+  <text x="627.5" y="191.2" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">266,09</text>
+  <text x="565.5" y="380" text-anchor="middle" font-size="12" font-weight="600" fill="#222222">Kondisi Robot Bergerak</text>
+  <text x="380.0" y="408" text-anchor="middle" font-size="11" fill="#666666">QAT INT8 OpenVINO mencatat RSS terendah: 266,71 MB (diam) dan 266,09 MB (bergerak).</text>
+</svg>

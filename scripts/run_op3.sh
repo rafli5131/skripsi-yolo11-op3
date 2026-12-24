@@ -119,7 +119,7 @@ execute() {
         soccer_args+=(--observe-only --seconds "${OP3_OBSERVE_SECONDS:-15}")
       fi
       if [[ -n "${DISPLAY:-}" ]]; then soccer_args+=(--show); fi
-      output="${REPO_ROOT}/experiments/hardware_op3/soccer_sessions/$(date -u +%Y%m%dT%H%M%S)_${MODEL}_${action}_$$"
+      output="${REPO_ROOT}/experiments/06_op3_diam_dan_bergerak/soccer_sessions/$(date -u +%Y%m%dT%H%M%S)_${MODEL}_${action}_$$"
       run env "PYTHONPATH=${REPO_ROOT}/ros2_ws/src/yolo11_op3_vision:${PYTHONPATH:-}" \
         "$OV_PYTHON" -m yolo11_op3_vision.soccer \
         --model "artifacts/openvino/${MODEL}/model.xml" --camera-device "$CAMERA_DEVICE" \
@@ -136,7 +136,7 @@ execute() {
       if [[ "$action" != visual && "$action" != synthetic ]]; then
         confirm "Kondisi aktual robot: ${CONDITION}. Script benchmark hanya mencatat." UKUR || return 1
       fi
-      output="${REPO_ROOT}/experiments/hardware_op3/operator_runs/$(date -u +%Y%m%dT%H%M%S)_${MODEL}_${action}_${CONDITION}_$$"
+      output="${REPO_ROOT}/experiments/06_op3_diam_dan_bergerak/operator_runs/$(date -u +%Y%m%dT%H%M%S)_${MODEL}_${action}_${CONDITION}_$$"
       local preview_enabled=false
       if [[ "$PREVIEW" == on || ( "$PREVIEW" == auto && -n "${DISPLAY:-}" ) ]]; then preview_enabled=true; fi
       if ${preview_enabled} && ! ${DRY_RUN} && [[ -z "${DISPLAY:-}" ]]; then
@@ -185,7 +185,7 @@ execute() {
       if ${DRY_RUN}; then
         run ros2 launch op3_manager op3_manager.launch.py simulation:=false auto_start_init_pose:=false auto_reconnect:=false
       else
-        local log_dir="${REPO_ROOT}/experiments/hardware_op3/operator_sessions/$(date -u +%Y%m%dT%H%M%S)_$$"
+        local log_dir="${REPO_ROOT}/experiments/06_op3_diam_dan_bergerak/operator_sessions/$(date -u +%Y%m%dT%H%M%S)_$$"
         mkdir -p "$log_dir"
         nohup ros2 launch op3_manager op3_manager.launch.py simulation:=false auto_start_init_pose:=false auto_reconnect:=false >"$log_dir/manager.log" 2>&1 &
         local manager_pid=$!

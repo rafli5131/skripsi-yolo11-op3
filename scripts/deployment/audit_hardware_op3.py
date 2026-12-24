@@ -22,7 +22,7 @@ import psutil
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "experiments/hardware_op3"
+OUT_DIR = ROOT / "experiments/06_op3_diam_dan_bergerak"
 
 
 def command(args: list[str], timeout: float = 12.0) -> dict[str, Any]:

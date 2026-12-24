@@ -9,7 +9,7 @@ Input:
 - pretrained YOLO11n atau checkpoint resume
 
 Output:
-- run FP32 pada `experiments/fp32/fp32_baseline/`
+- run FP32 pada `experiments/01_pelatihan_fp32/`
 - checkpoint dan manifest baseline
 """
 
@@ -37,7 +37,7 @@ import torchvision
 import yaml
 
 
-RUN_NAME = "fp32_baseline"
+RUN_NAME = "01_pelatihan_fp32"
 DEFAULT_WANDB_PROJECT = "skripsi-yolo11-qat-openvino"
 DEFAULT_RESUME_SENTINEL = "__default_last_checkpoint__"
 
@@ -145,7 +145,7 @@ def main() -> int:
     data_yaml = root / "data" / "dataset" / "data.yaml"
     if not data_yaml.is_file():
         raise RuntimeError(f"Normalized dataset YAML not found: {data_yaml}. Run dataset download and audit first.")
-    run_dir = root / "experiments" / "fp32" / RUN_NAME
+    run_dir = root / "experiments" / RUN_NAME
     checkpoint = resolve_resume_checkpoint(arguments.resume, run_dir, root)
     if checkpoint is None and (run_dir / "weights" / "last.pt").exists():
         raise RuntimeError(
@@ -230,7 +230,7 @@ def main() -> int:
         "save": True,
         "save_period": -1,
         "plots": True,
-        "project": str(root / "experiments" / "fp32"),
+        "project": str(root / "experiments"),
         "name": RUN_NAME,
         "exist_ok": True,
         "verbose": True,

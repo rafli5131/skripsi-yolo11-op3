@@ -1,28 +1,29 @@
-# Deployment Tools
+# Deployment & Pengujian pada ROBOTIS OP3 (`scripts/deployment/`)
 
-Folder ini khusus untuk implementasi dan pengukuran pada ROBOTIS OP3.
+Direktori ini berisi perkakas pengukuran waktu komputasi (inferensi, latensi pemrosesan, FPS efektif) serta penggunaan sumber daya (`CPU sistem`, `CPU proses`, dan `RSS detektor` melalui `psutil`) pada komputer bawaan ROBOTIS OP3 (**Intel NUC12WSHi5**).
 
-- `audit_hardware_op3.py`: audit perangkat dan runtime robot.
-- `audit_op3_models.py`: audit artefak model untuk deployment.
-- `benchmark_op3.py`: benchmark OpenVINO standalone.
-- `benchmark_op3_pytorch.py`: benchmark PyTorch pembanding.
-- `benchmark_op3_ros2.py`: benchmark pipeline ROS 2.
-- `capture_op3_evidence.py`: capture bukti visual/telemetry.
+## Daftar Skrip Utama
+- [`benchmark_op3.py`](benchmark_op3.py): Pengukuran waktu komputasi model OpenVINO (`FP32 OpenVINO` & `QAT INT8 OpenVINO`) tanpa ROS 2 pada mode `synthetic` (300 iterasi) dan `camera` (60 detik) — **Lampiran A.12** & **Tabel 6.4**.
+- [`benchmark_op3_pytorch.py`](benchmark_op3_pytorch.py): Pengukuran pembanding model `FP32 Ultralytics` (`best.pt`) pada CPU ROBOTIS OP3 (mode sintetis & kamera, kondisi `diam` maupun `berjalan`).
+- [`run_op3_qat_experiments.py`](run_op3_qat_experiments.py): Runner otomatis pengujian terintegrasi ROS 2 (`3 × 60 detik`, `QoS RELIABLE depth 1`, warm-up 30 inferensi + 30 frame kamera, perekaman bukti video `.avi`) — **Lampiran A.13** & **Tabel 6.5–6.10**.
+- [`build_op3_model_comparison.py`](build_op3_model_comparison.py) & [`build_op3_thesis_tables.py`](build_op3_thesis_tables.py): Utilitas perangkum CSV/JSON hasil benchmark ke tabel ringkasan.
+- [`audit_hardware_op3.py`](audit_hardware_op3.py), [`audit_op3_models.py`](audit_op3_models.py), [`verify_op3_ros_topics.py`](verify_op3_ros_topics.py): Pemeriksaan kesiapan perangkat keras, berkas model, dan topik ROS 2 sebelum pengambilan data.
+- [`test_op3_operator_commands.py`](test_op3_operator_commands.py) & [`test_op3_thesis_tables.py`](test_op3_thesis_tables.py): Unit test verifikasi argumen runner operator dan perhitungan statistik tabel.
 
-Pipeline penelitian utama tetap berada pada `scripts/step01_*.py` sampai
-`scripts/step07_*.py`. Tool di folder ini dipakai setelah STEP 07.
-# Perbandingan runtime empat model
+## Menjalankan Pengujian Melalui Entrypoint Operator
 
-Jalankan dari root repository pada robot diam dengan kamera audited terpasang:
+Gunakan [`scripts/run_op3.sh`](../run_op3.sh) dari root repositori pada ROBOTIS OP3:
 
 ```bash
-bash scripts/run_op3_model_comparison.sh
+# Pengujian ROS 2 (FP32 OpenVINO & QAT INT8 OpenVINO)
+bash scripts/run_op3.sh --model qat --action ros --condition diam
+bash scripts/run_op3.sh --model qat --action ros --condition berjalan
+bash scripts/run_op3.sh --model fp32 --action ros --condition diam
+bash scripts/run_op3.sh --model fp32 --action ros --condition berjalan
+
+# Pengujian FP32 Ultralytics (3 pengulangan x 60 detik)
+bash scripts/run_op3.sh --model non_openvino --action camera --condition diam --runs 3
+bash scripts/run_op3.sh --model non_openvino --action camera --condition berjalan --runs 3
 ```
 
-Runner memakai checkpoint `artifacts/checkpoints/fp32/best.pt` untuk PyTorch CPU tanpa OpenVINO, serta IR `artifacts/openvino/{fp32,ptq_int8,qat_int8}/model.xml` untuk OpenVINO CPU. Keempat model diukur berurutan: warmup 30, synthetic 300 iteration, kamera 60 detik, batch 1, input 640×640, visualization OFF. `rect=False` memastikan baseline PyTorch juga memakai input persegi 640×640 pada frame kamera 640×480.
-
-Output baru berada di `experiments/hardware_op3/comparison_models/<timestamp>/`. `comparison_all.csv` berisi semua model; `comparison_thesis_fp32_qat.csv` mengecualikan PTQ untuk tabel skripsi. Accuracy checkpoint native PyTorch tetap dipisahkan dari runtime dan kamera. Data lama tidak ditimpa. Kamera live berurutan tidak menjamin scene/frame identik; implementasi preprocessing/postprocess dan timing stage masing-masing runtime berbeda.
-
-## Menu operator satu script
-
-Jalankan `bash scripts/run_op3.sh` untuk memilih FP32 OpenVINO / QAT INT8 / PTQ INT8 / FP32 PyTorch tanpa OpenVINO, lalu pilih visual, benchmark, atau kontrol gerak explicit. Panduan: [docs/30_operator_script.md](../../docs/30_operator_script.md). Memilih model tidak memulai walking. Mode ROS tersedia bagi OpenVINO; native PyTorch tersedia pada standalone dan visual.
+Hasil pengujian resmi yang digunakan pada Bab 6 tersimpan di [`experiments/05_op3_tanpa_ros2/`](../../experiments/05_op3_tanpa_ros2/) dan [`experiments/06_op3_diam_dan_bergerak/`](../../experiments/06_op3_diam_dan_bergerak/).

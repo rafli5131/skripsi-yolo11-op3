@@ -22,7 +22,7 @@ from _shared.op3_model_audit import (
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "experiments/hardware_op3/model_inventory.json"
+OUT = ROOT / "experiments/06_op3_diam_dan_bergerak/model_inventory.json"
 
 
 def git_commit() -> str | None:
@@ -56,9 +56,9 @@ def main() -> int:
     qat_gate = qat_validation_gate(ROOT)
     ptq_gate = ptq_validation_gate(ROOT)
     export_manifest = read_json(ROOT / "artifacts/openvino/export_manifest.json") or {}
-    ptq_manifest = read_json(ROOT / "experiments/ptq/manifest.json") or {}
-    ptq_comparison = read_json(ROOT / "experiments/ptq/comparison.json") or {}
-    final_test = read_json(ROOT / "experiments/final_test/comparison.json") or {}
+    ptq_manifest = read_json(ROOT / "archive/ptq_comparator/experiments_ptq/manifest.json") or {}
+    ptq_comparison = read_json(ROOT / "archive/ptq_comparator/experiments_ptq/comparison.json") or {}
+    final_test = read_json(ROOT / "experiments/03_evaluasi_test_pytorch/comparison.json") or {}
 
     fp32_xml_cache = ROOT / ".cache/hardware_models/fp32/model.xml"
     fp32_bin_cache = ROOT / ".cache/hardware_models/fp32/model.bin"
@@ -66,8 +66,8 @@ def main() -> int:
     fp32_native = inspect_blob("artifacts/checkpoints/fp32/best.pt", fp32_native_cache)
     fp32_xml = inspect_blob("artifacts/openvino/fp32/model.xml", fp32_xml_cache)
     fp32_bin = inspect_blob("artifacts/openvino/fp32/model.bin", fp32_bin_cache)
-    canonical_ptq_xml = inspect_blob("artifacts/openvino/ptq_int8/model.xml")
-    canonical_ptq_bin = inspect_blob("artifacts/openvino/ptq_int8/model.bin")
+    canonical_ptq_xml = inspect_blob("archive/ptq_comparator/artifacts_openvino_ptq_int8/model.xml")
+    canonical_ptq_bin = inspect_blob("archive/ptq_comparator/artifacts_openvino_ptq_int8/model.bin")
     canonical_qat_xml = inspect_blob("artifacts/openvino/qat_int8/model.xml")
     canonical_qat_bin = inspect_blob("artifacts/openvino/qat_int8/model.bin")
     ptq_fp32 = ptq_manifest.get("PTQ artifact")
@@ -87,10 +87,10 @@ def main() -> int:
         and fp32_native.get("runtime_copy", {}).get("exists") is True
     )
 
-    fp32_test = read_json(ROOT / "experiments/final_test/fp32_test_metrics.json") or {}
-    qat_test = read_json(ROOT / "experiments/final_test/qat_test_metrics.json") or {}
+    fp32_test = read_json(ROOT / "experiments/03_evaluasi_test_pytorch/fp32_test_metrics.json") or {}
+    qat_test = read_json(ROOT / "experiments/03_evaluasi_test_pytorch/qat_test_metrics.json") or {}
     accuracy = {
-        "source": "experiments/final_test/{fp32_test_metrics,qat_test_metrics}.json",
+        "source": "experiments/03_evaluasi_test_pytorch/{fp32_test_metrics,qat_test_metrics}.json",
         "split": "test",
         "test_images": fp32_test.get("test_images"),
         "test_annotations": fp32_test.get("test_annotations"),
@@ -114,7 +114,7 @@ def main() -> int:
             "artifact_identity_verification": "not performed; SHA256 checks disabled by user request",
             "hardware": "NUC12 is the actual test host; no NUC11 requirement blocks deployment",
         },
-        "runtime_sanity": read_json(ROOT / "experiments/hardware_op3/openvino_sanity.json"),
+        "runtime_sanity": read_json(ROOT / "experiments/06_op3_diam_dan_bergerak/openvino_sanity.json"),
         "expected_class_mapping": EXPECTED_CLASSES,
         "fp32_baseline": {
             "name": "YOLO11n FP32 OpenVINO IR",
@@ -200,8 +200,8 @@ def main() -> int:
         "ptq_openvino_int8": {
             "name": "YOLO11n existing calibrated PTQ INT8 OpenVINO comparator",
             "format": "OpenVINO IR XML + BIN",
-            "xml": inspect_blob("experiments/ptq/backend_models/ptq_openvino_model/model.xml"),
-            "bin": inspect_blob("experiments/ptq/backend_models/ptq_openvino_model/model.bin"),
+            "xml": inspect_blob("archive/ptq_comparator/experiments_ptq/backend_models/ptq_openvino_model/model.xml"),
+            "bin": inspect_blob("archive/ptq_comparator/experiments_ptq/backend_models/ptq_openvino_model/model.bin"),
             "quantization_method": ptq_manifest.get("PTQ API"),
             "validity": "valid comparator" if ptq_gate["accepted"] else "blocked",
             "gate": ptq_gate,

@@ -38,7 +38,7 @@ from yolo11_op3_vision.thresholds import DEFAULT_GOAL_CONFIDENCE, confidence_mas
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODEL = ROOT / ".cache/hardware_models/fp32_pytorch/best.pt"
 MODEL_MANIFEST = ROOT / "artifacts/checkpoints/fp32/manifest.json"
-OUTPUT_DIR = ROOT / "experiments/hardware_op3"
+OUTPUT_DIR = ROOT / "experiments/05_op3_tanpa_ros2"
 EXPECTED_NAMES = {0: "ball", 1: "gawang", 2: "robot"}
 
 

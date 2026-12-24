@@ -1,0 +1,4 @@
+Model,Rata-rata waktu inferensi (ms),Median waktu inferensi (ms),IQR inferensi (ms),Rata-rata latensi pemrosesan (ms),Median latensi pemrosesan (ms),FPS efektif
+FP32 Ultralytics,52.70,53.15,1.76,55.31,55.65,18.07
+FP32 OpenVINO,28.05,27.96,1.31,29.87,29.77,33.46
+QAT INT8 OpenVINO,11.23,11.19,0.11,12.93,12.89,77.23

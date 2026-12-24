@@ -42,10 +42,10 @@ from yolo11_op3_vision.thresholds import DEFAULT_GOAL_CONFIDENCE, confidence_mas
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FP32 = ROOT / "artifacts/openvino/fp32/model.xml"
-DEFAULT_PTQ = ROOT / "artifacts/openvino/ptq_int8/model.xml"
+DEFAULT_PTQ = ROOT / "archive/ptq_comparator/artifacts_openvino_ptq_int8/model.xml"
 DEFAULT_QAT = ROOT / "artifacts/openvino/qat_int8/model.xml"
-OUTPUT_DIR = ROOT / "experiments/hardware_op3"
-SERVER_OUTPUT_DIR = ROOT / "experiments/server_openvino"
+OUTPUT_DIR = ROOT / "experiments/05_op3_tanpa_ros2"
+SERVER_OUTPUT_DIR = ROOT / "experiments/04_verifikasi_val_openvino"
 
 
 def parse_args() -> argparse.Namespace:

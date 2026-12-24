@@ -1,0 +1,126 @@
+{
+  "split": "val",
+  "val_images": 1213,
+  "val_annotations": 1525,
+  "note": "Evaluasi kualitas deteksi pada split VAL (Tabel 6.3 SKRIPSI Final): FP32 PyTorch, FP32 OpenVINO, dan QAT INT8 OpenVINO.",
+  "overall": {
+    "precision": {
+      "fp32_native": 0.9474222797911365,
+      "fp32_openvino": 0.9362229266091132,
+      "qat_int8": 0.8657323978853336,
+      "delta_fp32_ov_vs_native_pp": -1.1199353182023253,
+      "delta_qat_ov_vs_fp32_ov_pp": -7.049052872377959
+    },
+    "recall": {
+      "fp32_native": 0.9464973128785138,
+      "fp32_openvino": 0.9575635054125157,
+      "qat_int8": 0.9305262734054622,
+      "delta_fp32_ov_vs_native_pp": 1.1066192534001873,
+      "delta_qat_ov_vs_fp32_ov_pp": -2.7037232007053436
+    },
+    "F1": {
+      "fp32_native": 0.9469595704636233,
+      "fp32_openvino": 0.9467729753395424,
+      "qat_int8": 0.896960727144847,
+      "delta_fp32_ov_vs_native_pp": -0.018659512408092382,
+      "delta_qat_ov_vs_fp32_ov_pp": -4.981224819469543
+    },
+    "mAP50": {
+      "fp32_native": 0.9734462300705696,
+      "fp32_openvino": 0.9729727505332173,
+      "qat_int8": 0.9613881849442766,
+      "delta_fp32_ov_vs_native_pp": -0.04734795373523282,
+      "delta_qat_ov_vs_fp32_ov_pp": -1.158456558894072
+    },
+    "mAP50-95": {
+      "fp32_native": 0.778270132581133,
+      "fp32_openvino": 0.7713443557065539,
+      "qat_int8": 0.6549417443117462,
+      "delta_fp32_ov_vs_native_pp": -0.692577687457907,
+      "delta_qat_ov_vs_fp32_ov_pp": -11.640261139480767
+    }
+  },
+  "per_class": {
+    "ball": {
+      "precision": {
+        "fp32_native": 0.967570953245658,
+        "fp32_openvino": 0.9513313588468273,
+        "qat_int8": 0.8623470160321357
+      },
+      "recall": {
+        "fp32_native": 1.0,
+        "fp32_openvino": 1.0,
+        "qat_int8": 0.9945054945054945
+      },
+      "F1": {
+        "fp32_native": 0.9835182326203546,
+        "fp32_openvino": 0.9750587510765295,
+        "qat_int8": 0.9237231721393596
+      },
+      "mAP50": {
+        "fp32_native": 0.9902964940669681,
+        "fp32_openvino": 0.9891498836247521,
+        "qat_int8": 0.9845675322664845
+      },
+      "mAP50-95": {
+        "fp32_native": 0.8985124217797875,
+        "fp32_openvino": 0.8835262349009444,
+        "qat_int8": 0.7119147571782279
+      }
+    },
+    "gawang": {
+      "precision": {
+        "fp32_native": 0.8955244326460013,
+        "fp32_openvino": 0.8913343741279842,
+        "qat_int8": 0.9194717794873295
+      },
+      "recall": {
+        "fp32_native": 0.8833346413513589,
+        "fp32_openvino": 0.8998091603053435,
+        "qat_int8": 0.8389185991712332
+      },
+      "F1": {
+        "fp32_native": 0.8893877711797968,
+        "fp32_openvino": 0.8955517180136349,
+        "qat_int8": 0.8773500885661655
+      },
+      "mAP50": {
+        "fp32_native": 0.9477083115266491,
+        "fp32_openvino": 0.9479321857276101,
+        "qat_int8": 0.9431216600525535
+      },
+      "mAP50-95": {
+        "fp32_native": 0.6034441009663807,
+        "fp32_openvino": 0.5983499223995888,
+        "qat_int8": 0.5557759906321261
+      }
+    },
+    "robot": {
+      "precision": {
+        "fp32_native": 0.9791714534817498,
+        "fp32_openvino": 0.9660030468525281,
+        "qat_int8": 0.8153783981365358
+      },
+      "recall": {
+        "fp32_native": 0.9561572972841828,
+        "fp32_openvino": 0.9728813559322034,
+        "qat_int8": 0.9581547265396592
+      },
+      "F1": {
+        "fp32_native": 0.9675275378081417,
+        "fp32_openvino": 0.969430000784705,
+        "qat_int8": 0.8810195369037689
+      },
+      "mAP50": {
+        "fp32_native": 0.9823338846180915,
+        "fp32_openvino": 0.9818361822472894,
+        "qat_int8": 0.9564753625137914
+      },
+      "mAP50-95": {
+        "fp32_native": 0.8328538749972306,
+        "fp32_openvino": 0.8321569098191285,
+        "qat_int8": 0.6971344851248845
+      }
+    }
+  }
+}

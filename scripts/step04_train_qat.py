@@ -61,7 +61,7 @@ from diagnostics.probe_qat_compatibility import (  # noqa: E402
 
 
 SOURCE_CHECKPOINT = Path("artifacts/checkpoints/fp32/best.pt")
-RUN_DIR = Path("experiments/qat/qat_final")
+RUN_DIR = Path("experiments/02_seleksi_qat/single_run")
 ARTIFACT_DIR = Path("artifacts/checkpoints/qat")
 TRAIN_IMAGES = Path("data/raw/advance_vision_human/train/images")
 VAL_IMAGES = Path("data/raw/advance_vision_human/valid/images")

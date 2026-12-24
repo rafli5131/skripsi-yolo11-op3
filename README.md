@@ -1,62 +1,144 @@
-# YOLO11n FP32, PTQ, dan QAT untuk ROBOTIS OP3
+# Optimasi Deteksi Objek Real-Time pada Robot Humanoid Menggunakan Teknik Quantization-Aware Training dan Akselerasi OpenVINO
 
-Repository penelitian deteksi objek `ball`, `gawang`, dan `robot` dengan tiga model OpenVINO: FP32 baseline, PTQ INT8 comparator, dan true NNCF QAT INT8. Artifact final dan hasil evaluasi disimpan agar setiap klaim dapat ditelusuri ke checkpoint, split, dan perangkat pengukuran yang tepat.
+Repositori resmi kode program, konfigurasi dataset, artefak model (`FP32` & `QAT INT8`), paket ROS 2 Jazzy, serta seluruh data mentah dan grafik hasil pengujian skripsi:
 
-## Status saat ini
+- **Penulis**: Rafliansyah Rizqi Pratama Bukhori (NIM: `235150300111024`)
+- **Dosen Pembimbing**: Dr. Eng. Gembong Edhi Setyawan, S.T., M.T.
+- **Program Studi**: Teknik Komputer, Departemen Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya (2026)
+- **Subjek & Perangkat Target**: Robot Humanoid **ROBOTIS OP3** — CPU **Intel NUC12WSHi5** (Intel Core i5-1240P, 12 core / 16 thread), Kamera **Logitech C920** (`640 × 480 @ 30 FPS`), Ubuntu 24.04 LTS, **ROS 2 Jazzy**, **NNCF**, dan **Intel OpenVINO Runtime**.
 
-| Bagian | Status | Mulai membaca |
+---
+
+## Ringkasan Hasil Utama Penelitian
+
+| Aspek Evaluasi | FP32 Ultralytics | FP32 OpenVINO | QAT INT8 OpenVINO | Dampak Optimasi QAT INT8 |
+| --- | ---: | ---: | ---: | --- |
+| **Ukuran Model Deployment** | — (`best.pt` PyTorch) | 10,259 MiB | **3,319 MiB** | **−67,64%** ukuran berkas IR |
+| **mAP50 (TEST, 592 citra)** | 96,42% | — *(sebelum konversi)* | **95,39%** *(QAT PyTorch)* | −1,03 poin persentase (tetap tinggi) |
+| **mAP50–95 (TEST, 592 citra)** | 77,99% | — *(sebelum konversi)* | **65,73%** *(QAT PyTorch)* | −12,26 poin persentase |
+| **mAP50 / mAP50–95 (VAL OpenVINO)** | 97,34% / 77,83% | 97,30% / 77,13% | **96,14% / 65,49%** | Konsisten pascakonversi (RMAE `0,7503%`) |
+| **Inferensi Sintetis Tanpa ROS 2** | 52,70 ms (18,07 FPS) | 28,05 ms (33,46 FPS) | **11,23 ms (77,23 FPS)** | **4,69×** lebih cepat dari Ultralytics (**2,50×** dari FP32 OV) |
+| **Inferensi & FPS Robot Diam** | 52,42 ms (17,40 FPS) | 29,37 ms (29,46 FPS) | **11,60 ms (29,93 FPS)** | Inferensi **−60,50%** vs FP32 OV (99,77% batas kamera 30 FPS) |
+| **Inferensi & FPS Robot Bergerak** | 55,03 ms (16,84 FPS) | 29,46 ms (29,63 FPS) | **11,46 ms (29,93 FPS)** | Inferensi **−61,10%** vs FP32 OV, latensi **14,31 ms** |
+| **CPU Sistem (Diam / Bergerak)** | 50,25% / 52,45% | 52,24% / 54,70% | **10,00% / 9,83%** | Hemat CPU sistem hingga **82,03%** |
+| **CPU Proses Detektor (Diam / Bergerak)** | 797,40% / 801,52% | 817,45% / 837,17% | **152,96% / 152,04%** | Hemat **>81%** (~1,52 core vs ~8,37 core logis) |
+| **Memori RSS Detektor (Diam / Bergerak)** | 397,80 / 394,38 MB | 280,78 / 283,94 MB | **266,71 / 266,09 MB** | Hemat **5,01%–6,29%** vs FP32 OV (~33% vs Ultralytics) |
+
+---
+
+## Navigasi Cepat Berdasarkan Bab Skripsi (Siap Sidang)
+
+Gunakan tabel di bawah untuk langsung menuju data, tabel, grafik, maupun kode program sesuai bab pada naskah skripsi:
+
+| Bagian Naskah Skripsi | Penjelasan & Isi Utama | Tautan Langsung di Repositori |
 | --- | --- | --- |
-| FP32 dan QAT checkpoint | Final; TEST PyTorch sudah dievaluasi | [Final TEST](docs/08_final_test_evaluation.md) |
-| PTQ INT8 OpenVINO | Comparator existing; gate provenance accepted | [Provenance](docs/26_provenance_dan_verifikasi.md) |
-| QAT INT8 OpenVINO | Direct OpenVINO; gate equivalence/provenance accepted | [Provenance](docs/26_provenance_dan_verifikasi.md) |
-| Benchmark CPU server | FP32/PTQ/QAT selesai; diagnostik host | [Laporan server](docs/23_server_openvino_benchmark.md) |
-| Evaluasi deteksi VAL server | FP32 native/OV, PTQ, QAT selesai | [Perbandingan precision/F1/mAP](docs/28_server_val_detection_comparison.md) |
-| ROBOTIS OP3 (FP32/QAT ROS 2) | Kondisi diam dan berjalan didampingi operator: masing-masing 3 × 60 detik per model; stability QAT 600 detik selesai | [Hasil final ROS](experiments/hardware_op3/operator_runs/20261019T132747Z_fp32_berjalan_final/analysis/FP32_QAT_ROS_FINAL_RESULTS.md) |
+| **Panduan Sidang & Peta Kode** | Peta lengkap Kode Program 5.1–5.8, Lampiran A.1–A.14, dan poin tanya-jawab sidang | [`docs/PANDUAN_SIDANG_DAN_PETA_KODE.md`](docs/PANDUAN_SIDANG_DAN_PETA_KODE.md) |
+| **Bab 3.2.4 & Bab 5.4.1 — Dataset** | 6.405 citra (`ball`, `gawang`, `robot`): 4.600 TRAIN, 1.213 VAL, 592 TEST + skrip unduh & audit | [`data/dataset/README.md`](data/dataset/README.md) · [`data.yaml`](data/dataset/data.yaml) · [`step01`](scripts/step01_download_dataset.py) · [`step02`](scripts/step02_audit_dataset.py) |
+| **Bab 5.4.2 — Pelatihan FP32 (Tabel 5.1)** | Konfigurasi `AdamW` 100 epoch, kurva pelatihan (**Gambar 5.20**), dan checkpoint `best.pt` | [`experiments/01_pelatihan_fp32/TABEL_5_1_PELATIHAN_FP32.md`](experiments/01_pelatihan_fp32/TABEL_5_1_PELATIHAN_FP32.md) · [`artifacts/checkpoints/fp32/`](artifacts/checkpoints/fp32/) |
+| **Bab 5.4.3 — QAT NNCF (Tabel 5.2)** | Seleksi 5 kandidat QAT (C1–C5) pada VAL (**Gambar 5.21**), pemenang **C4 epoch 5** (`qat_best.pt`) | [`experiments/02_seleksi_qat/TABEL_5_2_SELEKSI_KANDIDAT_QAT.md`](experiments/02_seleksi_qat/TABEL_5_2_SELEKSI_KANDIDAT_QAT.md) · [`artifacts/checkpoints/qat/`](artifacts/checkpoints/qat/) |
+| **Bab 5.4.4 — Ekspor OpenVINO IR** | Konversi langsung `FP32` & `QAT INT8` (112 `FakeQuantize`, 88 konstanta INT8, RMAE `0,7503%`) | [`scripts/step07_export_openvino.py`](scripts/step07_export_openvino.py) · [`artifacts/openvino/`](artifacts/openvino/) |
+| **Bab 5.4.5 — Node ROS 2 (Tabel 5.3)** | Paket `yolo11_op3_vision` (`detector.py`, topik `/thesis/image_raw` → `/vision/detections`) | [`ros2_ws/src/yolo11_op3_vision/`](ros2_ws/src/yolo11_op3_vision/) |
+| **Bab 6.1 — Kualitas Deteksi (Tabel 6.1–6.3)** | Evaluasi TEST PyTorch (**Tabel 6.1 & 6.2**) dan verifikasi VAL OpenVINO (**Tabel 6.3**) | [`03_evaluasi_test_pytorch`](experiments/03_evaluasi_test_pytorch/TABEL_6_1_DAN_6_2_EVALUASI_TEST.md) · [`04_verifikasi_val_openvino`](experiments/04_verifikasi_val_openvino/VAL_METRICS_REPORT.md) |
+| **Bab 6.2 — Waktu Komputasi Tanpa ROS 2 (Tabel 6.4)** | Masukan sintetis 300 iterasi (**Gambar 6.4**) & kamera langsung 60 detik (**Gambar 6.5**) | [`experiments/05_op3_tanpa_ros2/TABEL_6_4_OP3_TANPA_ROS2.md`](experiments/05_op3_tanpa_ros2/TABEL_6_4_OP3_TANPA_ROS2.md) |
+| **Bab 6.2 & 6.3 — Robot Diam & Bergerak (Tabel 6.5–6.10)** | 18 run (`3 model × 2 kondisi × 3 ulangan × 60s`), CPU/RSS, & **18 video bukti `.avi`** | [`experiments/06_op3_diam_dan_bergerak/TABEL_6_5_SAMPAI_6_10_OP3_DIAM_BERGERAK.md`](experiments/06_op3_diam_dan_bergerak/TABEL_6_5_SAMPAI_6_10_OP3_DIAM_BERGERAK.md) |
+| **Galeri Grafik Skripsi** | Seluruh grafik `.svg` (`Gambar 3.4`, `Gambar 5.20–5.21`, `Gambar 6.1–6.10`) | [`docs/figures/README.md`](docs/figures/README.md) |
+| **Arsip Eksperimen Eksplorasi** | Eksperimen awal/gagal, diagnostik QoS lama, PTQ pembanding, dan catatan fase historis | [`archive/README.md`](archive/README.md) |
 
-**Status final eksperimen (19 Oktober 2026):** Semua pengukuran inti telah selesai dan tersimpan di `main`. [Snapshot final eksperimen `495a3a8`](https://github.com/rafli5131/skripsi-yolo11-op3/commit/495a3a893db3bfdfd24395cb25bf3a3cc300456c) mencakup kode, model, raw data, dan laporan pengujian. [Draft hasil pengujian](docs/draft_hasil_pengujian_akhir_skripsi_20261019.md) dan [rekap FP32–QAT ROS diam/berjalan](experiments/hardware_op3/operator_runs/20261019T132747Z_fp32_berjalan_final/analysis/FP32_QAT_ROS_FINAL_RESULTS.md) menjadi referensi terkini. Pengujian berjalan dilaksanakan dengan pendampingan operator, bukan pembuktian gait mandiri. QAT mempercepat inferensi tetapi FPS efektif ROS pada konfigurasi BEST_EFFORT/depth 5 tidak meningkat.
+---
 
-Eksperimen export awal dipertahankan sebagai riwayat pengembangan, sedangkan IR QAT final yang digunakan sekarang adalah artefak direct OpenVINO yang telah lolos validasi.
-
-[Tahapan eksperimen](docs/20_experiment_timeline.md) menempatkan seleksi QAT best sebelum FINAL TEST dan export final. [Ringkasan hasil server di samping raw JSON/CSV](experiments/server_openvino/README.md) mencakup kualitas deteksi VAL empat model dan benchmark latency sintetis tiga IR sebagai dua run terpisah.
-
-## Grafik untuk skripsi dan seminar hasil
-
-[Galeri grafik hasil](docs/figures/README.md) menyediakan konteks batang dari nol,
-tampilan titik berskala lokal, dan selisih bertanda agar perbedaan kecil terbaca.
-[Catatan revisi dan cara membuat ulang](docs/32_revisi_visualisasi_grafik.md)
-menjelaskan pemilihan skala. [Riset dan audit pemilihan grafik](docs/33_pemilihan_grafik_akademis.md) memetakan jenis data ke bentuk grafik dan sumber akademisnya. Seluruh grafik dibuat dari CSV/JSON yang sudah tersimpan,
-tanpa menjalankan training atau pengukuran baru.
-
-## Peta cepat
+## Struktur Direktori Repositori
 
 ```text
-artifacts/checkpoints/fp32/       checkpoint baseline final
-artifacts/checkpoints/qat/        checkpoint QAT final + manifest seleksi
-artifacts/openvino/fp32/          IR FP32
-artifacts/openvino/qat_int8/      IR QAT final yang diterima
-experiments/ptq/                 PTQ comparator + hasil VAL
-experiments/final_test/          held-out TEST PyTorch
-experiments/server_openvino/     raw benchmark server + README hasil
-experiments/hardware_op3/        hasil OP3 diam/berjalan, stability, dan perbandingan model
-docs/                           metode, provenance, kegagalan, hasil
+skripsi-yolo11-op3/
+├── configs/
+│   ├── base.yaml                         # Hyperparameter pelatihan FP32 (Tabel 5.1) & pemetaan kelas
+│   └── qat_best_search.yaml              # Ruang pencarian 5 kandidat fine-tuning QAT C1–C5 (Tabel 5.2)
+├── data/
+│   └── dataset/
+│       ├── data.yaml                     # Konfigurasi path TRAIN, VAL, TEST dan kelas 0:ball, 1:gawang, 2:robot
+│       └── README.md                     # Dokumentasi proporsi 6.405 citra & prosedur unduh/audit dataset
+├── artifacts/
+│   ├── checkpoints/
+│   │   ├── fp32/                         # Model baseline FP32 (best.pt, results.csv, args.yaml)
+│   │   ├── qat/                          # Model QAT terpilih C4 (qat_best.pt, nncf_structure_config.json)
+│   │   └── qat_search/                   # Riwayat pelatihan kelima kandidat QAT (C1–C5)
+│   └── openvino/
+│       ├── fp32/                         # OpenVINO IR FP32 (model.xml & model.bin — 10,259 MiB)
+│       ├── qat_int8/                     # OpenVINO IR QAT INT8 (model.xml & model.bin — 3,319 MiB)
+│       ├── export_manifest.json          # Manifest ekspor FP32
+│       └── qat_export_diagnostic.json    # Bukti validasi graf QAT (112 FakeQuantize, 88 INT8, RMAE 0,7503%)
+├── scripts/
+│   ├── step01_download_dataset.py        # Tahap 1: Unduh dataset YOLO11 dari Roboflow (Lampiran A.1)
+│   ├── step02_audit_dataset.py           # Tahap 2: Pemeriksaan pasangan citra & label YOLO (Kode 5.1 / A.2)
+│   ├── step03_train_fp32.py              # Tahap 3: Pelatihan baseline YOLO11n FP32 (Kode 5.2 / A.3)
+│   ├── step04_train_qat.py               # Tahap 4: Pelatihan fine-tuning QAT tunggal
+│   ├── step05_select_qat_best.py         # Tahap 5: Seleksi 5 kandidat QAT pada VAL (Kode 5.4 / A.5)
+│   ├── step06_evaluate_final_test.py     # Tahap 6: Evaluasi akhir pada held-out TEST (Lampiran A.6 & A.11)
+│   ├── step07_export_openvino.py         # Tahap 7: Konversi model QAT ke OpenVINO IR (Kode 5.5 / A.7)
+│   ├── run_op3.sh                        # Skrip operator tunggal untuk pengujian pada ROBOTIS OP3
+│   ├── _shared/                          # Modul bersama NNCF quantization & OpenVINO export core
+│   ├── deployment/                       # Skrip benchmark OP3 standalone & runner ROS 2 (Lampiran A.12 & A.13)
+│   ├── diagnostics/                      # Verifikasi teknis NNCF QAT (Kode 5.3 / A.4) & evaluasi VAL OpenVINO
+│   └── reporting/                        # Generator grafik SVG & tabel hasil pengujian skripsi
+├── ros2_ws/
+│   └── src/yolo11_op3_vision/            # Paket ROS 2 Jazzy detektor objek pada ROBOTIS OP3 (Kode 5.6–5.8, A.8–A.10, A.14)
+├── experiments/
+│   ├── README.md                         # Indeks seluruh hasil pengujian Bab 5 & Bab 6
+│   ├── 01_pelatihan_fp32/                # Hasil pelatihan FP32 100 epoch (Tabel 5.1 & Gambar 5.20)
+│   ├── 02_seleksi_qat/                   # Hasil seleksi 5 kandidat QAT pada VAL (Tabel 5.2 & Gambar 5.21)
+│   ├── 03_evaluasi_test_pytorch/         # Hasil evaluasi held-out TEST (Tabel 6.1 & Tabel 6.2)
+│   ├── 04_verifikasi_val_openvino/       # Hasil verifikasi pascakonversi OpenVINO pada VAL (Tabel 6.3)
+│   ├── 05_op3_tanpa_ros2/                # Hasil waktu komputasi sintetis & kamera tanpa ROS 2 (Tabel 6.4)
+│   └── 06_op3_diam_dan_bergerak/         # Hasil 18 run robot diam & bergerak + 18 video .avi (Tabel 6.5–6.10)
+├── docs/
+│   ├── README.md                         # Indeks dokumentasi
+│   ├── PANDUAN_SIDANG_DAN_PETA_KODE.md   # Peta kode lengkap & panduan penjelasan sidang skripsi
+│   └── figures/                          # Galeri 13 grafik SVG hasil penelitian
+└── archive/                              # Arsip percobaan gagal/lama, diagnostik QoS awal, PTQ, & catatan historis
 ```
 
-[Panduan repository](docs/24_panduan_repositori.md) menjelaskan susunan lengkap. [Cara membaca hasil](docs/27_cara_membaca_hasil.md) menjelaskan perbedaan VAL, TEST, server, dan OP3. [Indeks dokumentasi](docs/README.md) menghubungkan seluruh catatan fase.
+---
 
-## Environment dan audit baca-saja
+## Reproduksi & Menjalankan Sistem
 
-Jalankan dari root repository. File checkpoint dan IR menggunakan Git LFS, sehingga materialize dahulu sebelum mengaudit atau inferensi.
+### 1. Penyiapan Lingkungan & Artefak Git LFS
+Berkas bobot `.pt` dan OpenVINO `.bin`/`.xml` disimpan menggunakan **Git LFS**:
 
 ```bash
 git lfs pull
-export UV_CACHE_DIR="$PWD/.cache/uv"
-export TORCH_HOME="$PWD/.cache/torch"
-export YOLO_CONFIG_DIR="$PWD/.cache/ultralytics"
-env -u PYTHONPATH -u VIRTUAL_ENV uv run python -c 'import openvino as ov; print(ov.__version__)'
+uv sync
 ```
 
-Perintah gate dan verifikasi artefak ada di [provenance](docs/26_provenance_dan_verifikasi.md). Jangan memakai hasil latency server sebagai klaim latency final OP3. Training, QAT tuning, PTQ calibration, dan FINAL TEST tidak diperlukan untuk membaca hasil yang sudah dibekukan.
+### 2. Pipeline Pengembangan Model (Server / Workstation GPU)
+Sesuai urutan metodologi pada Bab 5:
 
-## Urutan script untuk laporan
+```bash
+uv run python scripts/step01_download_dataset.py      # Butuh ROBOFLOW_API_KEY & ROBOFLOW_VERSION di .env
+uv run python scripts/step02_audit_dataset.py         # Validasi label & bounding box YOLO
+uv run python scripts/step03_train_fp32.py            # Pelatihan baseline YOLO11n FP32 (100 epoch)
+uv run python scripts/step05_select_qat_best.py       # Fine-tuning 5 kandidat NNCF QAT & promosi pemenang C4
+uv run python scripts/step06_evaluate_final_test.py   # Evaluasi satu kali pada split TEST (592 citra)
+uv run python scripts/step07_export_openvino.py       # Ekspor langsung ke OpenVINO IR & validasi RMAE < 1%
+```
 
-Untuk penulisan BAB III dan lampiran kode, gunakan [urutan script bernomor](docs/29_urutan_skrip_laporan.md) dari `scripts/step01_download_dataset.py` sampai `scripts/step07_export_openvino.py`.
+### 3. Integrasi ROS 2 & Pengujian pada ROBOTIS OP3 (Intel NUC12WSHi5)
+Build paket ROS 2 terisolasi `yolo11_op3_vision`:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ros2_ws && colcon build --symlink-install && source install/setup.bash
+```
+
+Menjalankan pengujian menggunakan skrip operator tunggal dari root repositori:
+
+```bash
+# Pengujian ROS 2 (3 ulangan x 60 detik, QoS RELIABLE depth 1, preview & rekaman bukti video aktif)
+bash scripts/run_op3.sh --model qat --action ros --condition diam
+bash scripts/run_op3.sh --model qat --action ros --condition berjalan
+bash scripts/run_op3.sh --model fp32 --action ros --condition diam
+bash scripts/run_op3.sh --model fp32 --action ros --condition berjalan
+
+# Pengujian pembanding FP32 Ultralytics (3 ulangan x 60 detik)
+bash scripts/run_op3.sh --model non_openvino --action camera --condition diam --runs 3
+bash scripts/run_op3.sh --model non_openvino --action camera --condition berjalan --runs 3
+```

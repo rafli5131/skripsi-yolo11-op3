@@ -32,10 +32,10 @@ from _shared.op3_model_audit import ptq_validation_gate
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "experiments/hardware_op3/evidence"
+OUT_DIR = ROOT / "experiments/06_op3_diam_dan_bergerak/evidence"
 DEFAULT_MODEL = ROOT / ".cache/hardware_models/fp32/model.xml"
-RESOURCE_SOURCE = ROOT / "experiments/hardware_op3/resources_stability_test.csv"
-STABILITY_SOURCE = ROOT / "experiments/hardware_op3/stability_test.json"
+RESOURCE_SOURCE = ROOT / "experiments/06_op3_diam_dan_bergerak/resources_stability_test.csv"
+STABILITY_SOURCE = ROOT / "experiments/06_op3_diam_dan_bergerak/stability_test.json"
 
 
 def git_value(*args: str) -> str | None:
@@ -290,7 +290,7 @@ def render_capture_resource_plot(samples: list[dict[str, Any]], output: Path, mo
 
 def main() -> int:
     args = parse_args()
-    inventory = json.loads((ROOT / "experiments/hardware_op3/model_inventory.json").read_text())
+    inventory = json.loads((ROOT / "experiments/06_op3_diam_dan_bergerak/model_inventory.json").read_text())
     if args.model_kind == "fp32":
         if inventory["fp32_baseline"]["validity"] != "valid":
             raise SystemExit("Refusing evidence capture: FP32 model provenance is not marked valid.")
@@ -298,7 +298,7 @@ def main() -> int:
         model_label = "YOLO11n FP32 OpenVINO"
         suffix = "fp32_openvino"
     else:
-        xml_path = (args.model_xml or (ROOT / "experiments/ptq/backend_models/ptq_openvino_model/model.xml")).expanduser().resolve()
+        xml_path = (args.model_xml or (ROOT / "archive/ptq_comparator/experiments_ptq/backend_models/ptq_openvino_model/model.xml")).expanduser().resolve()
         gate = ptq_validation_gate(ROOT, xml_path)
         if not gate["accepted"]:
             raise SystemExit("Refusing evidence capture: existing PTQ provenance validation failed.")

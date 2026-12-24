@@ -25,7 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "configs/qat_best_search.yaml"
-SEARCH_ROOT = ROOT / "experiments/qat/qat_best_search"
+SEARCH_ROOT = ROOT / "experiments/02_seleksi_qat"
 RUN_ROOT = SEARCH_ROOT / "runs"
 SEARCH_ARTIFACT_ROOT = ROOT / "artifacts/checkpoints/qat_search"
 CANONICAL_QAT_DIR = ROOT / "artifacts/checkpoints/qat"
@@ -134,7 +134,7 @@ def passed_manifest(path: Path) -> dict[str, Any] | None:
 
 def child_code(candidate: dict[str, Any], resume: bool) -> str:
     name = candidate["name"]
-    run_rel = Path("experiments/qat/qat_best_search/runs") / name
+    run_rel = Path("experiments/02_seleksi_qat/runs") / name
     artifact_rel = Path("artifacts/checkpoints/qat_search") / name
     values = {
         "RUN_DIR": str(run_rel),

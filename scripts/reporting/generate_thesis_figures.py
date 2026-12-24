@@ -19,14 +19,12 @@ from scripts.reporting.figure_style import (
     COLORS, comparison, configure, delta_plot, local_limits, plt, style_axis,
 )
 
-FP = 'experiments/fp32/fp32_baseline/results.csv'
+FP = 'experiments/01_pelatihan_fp32/results.csv'
 SEARCH = 'artifacts/checkpoints/qat/selection_manifest.json'
-TEST = 'experiments/final_test/'
-HARDWARE = 'experiments/hardware_op3/'
-ROS = HARDWARE + 'operator_runs/20261019T132747Z_fp32_berjalan_final/analysis/'
-STABILITY = HARDWARE + 'stability_qat/20261007_ros_qat/'
-MODELS = ['FP32 PyTorch\ntanpa OpenVINO', 'FP32\nOpenVINO',
-          'PTQ INT8\nOpenVINO', 'QAT INT8\nOpenVINO']
+TEST = 'experiments/03_evaluasi_test_pytorch/'
+STANDALONE = 'experiments/05_op3_tanpa_ros2/'
+OP3_FINAL = 'experiments/06_op3_diam_dan_bergerak/'
+MODELS = ['FP32\nUltralytics', 'FP32\nOpenVINO', 'QAT INT8\nOpenVINO']
 METRICS = ['precision', 'recall', 'F1', 'mAP50', 'mAP50-95']
 
 
@@ -223,61 +221,30 @@ class Figures:
                          'Skor (%)', sources, 'Checkpoint PyTorch; split TEST yang sama. Perubahan tiap kelas dapat berbeda.',
                          3, (0, 100))
 
-        ros_source = ROS + 'ros_fp32_vs_qat_conditions.csv'
-        ros = {r['dataset']: r for r in self.rows(ros_source)}
-        keys = ['inference_mean_ms', 'inference_p95_ms', 'pipeline_mean_ms', 'effective_fps',
-                'process_cpu_percent_mean', 'system_cpu_percent_mean', 'detector_rss_mb_mean', 'system_ram_mb_mean']
-        titles = ['Mean inferensi', 'P95 inferensi', 'Mean pipeline', 'FPS efektif',
-                  'CPU proses detector', 'CPU sistem', 'RSS proses detector', 'RAM sistem']
-        units = ['ms', 'ms', 'ms', 'frame/detik', '% multi-core', '%', 'MB desimal', 'MB desimal']
+        ros_source = OP3_FINAL + 'rekap_gabungan_tabel_6_7_dan_6_10.csv'
+        ros = {(r['condition'], r['model']): r for r in self.rows(ros_source)}
+        keys = ['inference_mean_ms', 'latency_mean_ms', 'effective_fps',
+                'system_cpu_mean', 'process_cpu_mean', 'rss_mean_mb']
+        titles = ['Waktu inferensi', 'Latensi pemrosesan', 'FPS efektif',
+                  'CPU sistem', 'CPU proses detektor', 'RSS proses detektor']
+        units = ['ms', 'ms', 'FPS', '%', '% satu CPU logis', 'MB desimal']
         for key, title, unit in zip(keys, titles, units):
-            self.compare('ros_' + key, title + ' ROS 2 final', ['Diam', 'Gerak\ndidampingi'],
-                         {'FP32': [float(ros[g][key]) for g in ['fp32_diam', 'fp32_berjalan']],
-                          'QAT': [float(ros[g][key]) for g in ['qat_diam_20261019', 'qat_berjalan']]},
-                         unit, [ros_source], '3 × sekitar 60 detik/model/kondisi, BEST_EFFORT depth 5.\n'
-                         'Frame terproses berbeda; CPU/RSS bukan energi per frame atau seluruh RAM robot.', 3)
-        runs_source = ROS + 'per_run_recap.csv'
-        runs = self.rows(runs_source)
-        for key, title, unit in [('effective_fps', 'FPS', 'frame/detik'),
-                                 ('inference_mean_ms', 'Mean inferensi', 'ms')]:
-            fig, axes = plt.subplots(1, 2, figsize=(14, 5.8))
-            for ax, suffix, condition in zip(axes, ['diam', 'berjalan'], ['Diam', 'Gerak didampingi']):
-                vals = []
-                for i, model in enumerate(['fp32', 'qat']):
-                    group = f'{model}_{suffix}' + ('_20261019' if model == 'qat' and suffix == 'diam' else '')
-                    group_rows = sorted((r for r in runs if r['dataset'] == group), key=lambda r: r['run_id'])
-                    y = [float(r[key]) for r in group_rows]
-                    vals.extend(y)
-                    ax.scatter(i + np.linspace(-.10, .10, len(y)), y, color=COLORS[i], marker=['o', 's'][i], s=55, label=model.upper())
-                    ax.plot([i-.23, i+.23], [np.mean(y)]*2, color='#222222', linewidth=2)
-                    ax.annotate(f'mean {np.mean(y):.3f}', (i, np.mean(y)), xytext=(15, 10), textcoords='offset points', fontsize=10)
-                ax.set_ylim(*local_limits(vals))
-                ax.set_xticks([0, 1], ['FP32', 'QAT'])
-                ax.set_xlim(-.45, 1.65)
-                ax.set_xlabel('Model')
-                ax.set_ylabel(unit)
-                ax.set_title(condition)
-                ax.legend(frameon=False)
-                style_axis(ax)
-            fig.suptitle(title + ' pada tiga run ROS', fontsize=16)
-            self.save(fig, 'ros_runs_' + key, [runs_source],
-                      'Skala lokal tiap kondisi; pengulangan sesi, bukan replikasi seed training.\n'
-                      'Titik: setiap run (n=3/model/kondisi). Garis pendek: mean; bukan CI/SEM. Tidak ada pasangan run lintas model.')
+            self.compare('op3_' + key, title + ' pada ROBOTIS OP3', ['Diam', 'Bergerak'],
+                         {m: [float(ros[(c, m)][key]) for c in ['Diam', 'Bergerak']]
+                          for m in ['FP32 Ultralytics', 'FP32 OpenVINO', 'QAT INT8 OpenVINO']},
+                         unit, [ros_source], '3 × sekitar 60 detik per model dan kondisi (Tabel 6.7 & Tabel 6.10).', 2)
 
-        source = HARDWARE + 'comparison_models/20261007_four_models_run1/comparison_all.csv'
+        source = STANDALONE + 'comparison_three_models.csv'
         all_rows = self.rows(source)
         for mode in ['synthetic', 'camera']:
             subset = [r for r in all_rows if r['mode'] == mode]
             for key, title, unit in [('inference_mean_ms', 'Mean inferensi', 'ms'),
-                                     ('effective_fps', 'FPS efektif', 'frame/detik'),
-                                     ('process_cpu_mean_percent', 'CPU proses', '% multi-core'),
+                                     ('effective_fps', 'FPS efektif', 'FPS'),
+                                     ('process_cpu_mean_percent', 'CPU proses', '% satu CPU logis'),
                                      ('rss_mean_mb', 'RSS proses', 'MB desimal')]:
-                self.compare(f'standalone_{mode}_{key}', title + f' standalone NUC12 ({mode})',
+                self.compare(f'standalone_{mode}_{key}', title + f' tanpa ROS 2 ({mode})',
                              MODELS, {'Nilai terukur': [float(r[key]) for r in subset]}, unit,
-                             [source], 'Input model 640×640, batch 1, warm-up 30.\n'
-                             'Sintetis dan kamera merupakan protokol berbeda; scene kamera antarrun tidak identik.', 3)
-        self.server()
-        self.stability()
+                             [source], 'Input model 640×640, batch 1, warm-up 30 (Tabel 6.4 & Gambar 6.5).', 2)
         self.write_index()
 
     def server(self):

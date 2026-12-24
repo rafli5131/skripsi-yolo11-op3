@@ -2,3 +2,6 @@ artifacts/checkpoints/**/*.pt filter=lfs diff=lfs merge=lfs -text
 artifacts/openvino/**/*.onnx filter=lfs diff=lfs merge=lfs -text
 artifacts/openvino/**/*.xml filter=lfs diff=lfs merge=lfs -text
 artifacts/openvino/**/*.bin filter=lfs diff=lfs merge=lfs -text
+archive/ptq_comparator/**/*.xml filter=lfs diff=lfs merge=lfs -text
+archive/ptq_comparator/**/*.bin filter=lfs diff=lfs merge=lfs -text
+*.sh text eol=lf

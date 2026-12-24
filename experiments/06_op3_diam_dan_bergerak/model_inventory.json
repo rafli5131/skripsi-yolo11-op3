@@ -1,0 +1,348 @@
+{
+  "canonical_openvino_artifacts": {
+    "fp32": {
+      "bin": {
+        "exists": true,
+        "repository_path": "artifacts/openvino/fp32/model.bin",
+        "runtime_copy": {
+          "exists": true,
+          "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/.cache/hardware_models/fp32/model.bin",
+          "size_bytes": 10431992
+        },
+        "size_bytes": 10431992,
+        "storage": "Git blob"
+      },
+      "deployment_status": "materialized; ready for runtime sanity test",
+      "xml": {
+        "exists": true,
+        "repository_path": "artifacts/openvino/fp32/model.xml",
+        "runtime_copy": {
+          "exists": true,
+          "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/.cache/hardware_models/fp32/model.xml",
+          "size_bytes": 324944
+        },
+        "size_bytes": 324944,
+        "storage": "Git blob"
+      }
+    },
+    "ptq_int8": {
+      "bin": {
+        "exists": true,
+        "repository_path": "artifacts/openvino/ptq_int8/model.bin",
+        "size_bytes": 2744884,
+        "storage": "Git blob"
+      },
+      "deployment_status": "materialized; ready for runtime sanity test",
+      "provenance_note": "Canonical branch path; audit separately from the existing experiments/ptq comparator.",
+      "xml": {
+        "exists": true,
+        "repository_path": "artifacts/openvino/ptq_int8/model.xml",
+        "size_bytes": 735797,
+        "storage": "Git blob"
+      }
+    },
+    "qat_int8": {
+      "bin": {
+        "exists": true,
+        "repository_path": "artifacts/openvino/qat_int8/model.bin",
+        "size_bytes": 2741080,
+        "storage": "Git blob"
+      },
+      "deployment_status": "materialized; ready for runtime sanity test",
+      "manifest_export_status": "QAT manifest evidence accepted; artifact identity not checked",
+      "xml": {
+        "exists": true,
+        "repository_path": "artifacts/openvino/qat_int8/model.xml",
+        "size_bytes": 666400,
+        "storage": "Git blob"
+      }
+    }
+  },
+  "current_branch_deployment_status": {
+    "canonical_openvino_root": "artifacts/openvino",
+    "fp32": "materialized; ready for runtime sanity test",
+    "git_commit": "01af3977129b153adb1c4570a6be2a4551588ee0",
+    "ptq_int8": "materialized; ready for runtime sanity test",
+    "qat_export_manifest_status": "QAT manifest evidence accepted; artifact identity not checked",
+    "qat_hardware_benchmark": "camera functional run recorded with visualization enabled; model label supplied by user",
+    "qat_int8": "materialized; ready for runtime sanity test"
+  },
+  "dataset_accuracy": {
+    "fp32": {
+      "F1": 0.9408610915046441,
+      "mAP50": 0.9642317504749923,
+      "mAP50-95": 0.7799081629168894,
+      "precision": 0.9313469051335113,
+      "recall": 0.9505716686969364
+    },
+    "note": "Dataset metrics only; not derived from live camera observations.",
+    "qat_native_pytorch": {
+      "F1": 0.9420930669398871,
+      "mAP50": 0.972145259145894,
+      "mAP50-95": 0.76717861970828,
+      "precision": 0.9341156433830985,
+      "recall": 0.9502079198462958
+    },
+    "source": "experiments/final_test/{fp32_test_metrics,qat_test_metrics}.json",
+    "split": "test",
+    "test_annotations": 734,
+    "test_images": 592
+  },
+  "deployment_policy": {
+    "artifact_identity_verification": "not performed; SHA256 checks disabled by user request",
+    "hardware": "NUC12 is the actual test host; no NUC11 requirement blocks deployment",
+    "model_label_source": "user-confirmed trained/uploaded models; folder names determine deployment labels"
+  },
+  "expected_class_mapping": {
+    "0": "ball",
+    "1": "gawang",
+    "2": "robot"
+  },
+  "fp32_baseline": {
+    "checkpoint": {
+      "class_mapping": {
+        "0": "ball",
+        "1": "gawang",
+        "2": "robot"
+      },
+      "manifest_status": "completed",
+      "path": "artifacts/checkpoints/fp32/best.pt",
+      "size_bytes": null,
+      "source": "yolo11n.pt"
+    },
+    "format": "OpenVINO IR XML + BIN",
+    "name": "YOLO11n FP32 OpenVINO IR",
+    "openvino_bin": {
+      "exists": true,
+      "repository_path": "artifacts/openvino/fp32/model.bin",
+      "runtime_copy": {
+        "exists": true,
+        "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/.cache/hardware_models/fp32/model.bin",
+        "size_bytes": 10431992
+      },
+      "size_bytes": 10431992,
+      "storage": "Git blob"
+    },
+    "openvino_xml": {
+      "exists": true,
+      "repository_path": "artifacts/openvino/fp32/model.xml",
+      "runtime_copy": {
+        "exists": true,
+        "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/.cache/hardware_models/fp32/model.xml",
+        "size_bytes": 324944
+      },
+      "size_bytes": 324944,
+      "storage": "Git blob"
+    },
+    "quantization_method": "none (FP32)",
+    "validity": "valid",
+    "validity_evidence": [
+      "FP32 checkpoint manifest status completed",
+      "PTQ comparison manifest labels FP32 OpenVINO VALID",
+      "FP32 OpenVINO XML/BIN artifacts are present",
+      "runtime XML/BIN copies are present"
+    ]
+  },
+  "fp32_native_pytorch": {
+    "checkpoint": {
+      "exists": true,
+      "repository_path": "artifacts/checkpoints/fp32/best.pt",
+      "runtime_copy": {
+        "exists": true,
+        "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/.cache/hardware_models/fp32_pytorch/best.pt",
+        "size_bytes": 5481875
+      },
+      "size_bytes": 5481875,
+      "storage": "Git blob"
+    },
+    "class_mapping": {
+      "0": "ball",
+      "1": "gawang",
+      "2": "robot"
+    },
+    "format": "PyTorch checkpoint",
+    "name": "YOLO11n FP32 native PyTorch (no OpenVINO)",
+    "quantization_method": "none (FP32)",
+    "validity": "valid",
+    "validity_evidence": [
+      "FP32 checkpoint manifest status completed",
+      "class mapping matches expected three classes",
+      "runtime PyTorch checkpoint copy is present"
+    ]
+  },
+  "git_commit": "01af3977129b153adb1c4570a6be2a4551588ee0",
+  "ptq_comparison_status": "VALID comparator",
+  "ptq_openvino_int8": {
+    "accuracy_metrics": "existing VAL diagnostic/comparator only; not held-out TEST metrics",
+    "bin": {
+      "exists": true,
+      "repository_path": "experiments/ptq/backend_models/ptq_openvino_model/model.bin",
+      "size_bytes": 2741080,
+      "storage": "Git blob"
+    },
+    "format": "OpenVINO IR XML + BIN",
+    "gate": {
+      "accepted": true,
+      "artifact_files_present": true,
+      "artifact_identity_verification": "not performed; SHA256 checks disabled by user request",
+      "calibration_performed_during_benchmark": false,
+      "comparison_status": "VALID comparator",
+      "model_xml": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/experiments/ptq/backend_models/ptq_openvino_model/model.xml",
+      "ptq_only_provenance": true,
+      "qat_checkpoint_used": false,
+      "reasons": [],
+      "source_checkpoint_valid": true,
+      "status": "PTQ manifest evidence accepted; artifact identity not checked",
+      "test_split_loaded": false
+    },
+    "name": "YOLO11n existing calibrated PTQ INT8 OpenVINO comparator",
+    "quantization_method": "ultralytics.utils.export.openvino.torch2openvino(..., quantize=8, calibration_dataset=nncf.Dataset(...))",
+    "validity": "valid comparator",
+    "xml": {
+      "exists": true,
+      "repository_path": "experiments/ptq/backend_models/ptq_openvino_model/model.xml",
+      "size_bytes": 666400,
+      "storage": "Git blob"
+    }
+  },
+  "qat_openvino_int8": {
+    "bin": {
+      "exists": true,
+      "repository_path": "artifacts/openvino/qat_int8/model.bin",
+      "size_bytes": 2741080,
+      "storage": "Git blob"
+    },
+    "deployment_status": "materialized; ready for runtime sanity test",
+    "format": "OpenVINO IR XML + BIN",
+    "gate": {
+      "accepted": true,
+      "artifact_identity_verification": "not performed; SHA256 checks disabled by user request",
+      "expected_quantizer_count": 184,
+      "export_diagnostic": "artifacts/openvino/qat_export_diagnostic.json",
+      "export_equivalence_accepted": true,
+      "export_route": "direct OpenVINO",
+      "reasons": [],
+      "rejected_or_unresolved_diagnostics": [
+        {
+          "path": "artifacts/openvino/qat_onnx_export_diagnostic.json",
+          "status": "REJECTED / UNRESOLVED"
+        }
+      ],
+      "reload_quantizer_count": 184,
+      "selected_candidate": "qat_lr1e4_r256_e15",
+      "selection_accepted": true,
+      "selection_manifest": "artifacts/checkpoints/qat/selection_manifest.json",
+      "selection_promoted_candidate": "qat_lr1e4_r256_e15",
+      "selection_winner": "qat_lr1e4_r256_e15",
+      "status": "QAT manifest evidence accepted; artifact identity not checked",
+      "true_nncf_qat_provenance": true
+    },
+    "name": "YOLO11n QAT INT8 OpenVINO",
+    "quantization_method": "QAT as declared by user; training method is described in repository manifests",
+    "validity": "user-supplied QAT; manifest evidence accepted; identity not checked",
+    "xml": {
+      "exists": true,
+      "repository_path": "artifacts/openvino/qat_int8/model.xml",
+      "size_bytes": 666400,
+      "storage": "Git blob"
+    }
+  },
+  "runtime_sanity": {
+    "artifact_identity_verification": "Not performed; no SHA256 checks",
+    "available_devices": [
+      "CPU"
+    ],
+    "device": "CPU",
+    "git_commit": "01af3977129b153adb1c4570a6be2a4551588ee0",
+    "hostname": "humanoid-NUC12WSHi5",
+    "measurement_scope": "Runtime load/compile/inference sanity only; not a latency or FPS benchmark",
+    "model_label_source": "User-confirmed artifact folder names",
+    "models": {
+      "fp32": {
+        "compile_success": true,
+        "declared_model_kind": "fp32",
+        "inference_success": true,
+        "input_dtype": "f32",
+        "input_shape": "[1,3,640,640]",
+        "outputs": [
+          {
+            "dtype": "float32",
+            "finite": true,
+            "shape": [
+              1,
+              7,
+              8400
+            ]
+          }
+        ],
+        "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/fp32/model.xml"
+      },
+      "ptq_int8": {
+        "compile_success": true,
+        "declared_model_kind": "ptq_int8",
+        "inference_success": true,
+        "input_dtype": "f32",
+        "input_shape": "[1,3,640,640]",
+        "outputs": [
+          {
+            "dtype": "float32",
+            "finite": true,
+            "shape": [
+              1,
+              7,
+              8400
+            ]
+          }
+        ],
+        "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/ptq_int8/model.xml"
+      },
+      "qat_int8": {
+        "compile_success": true,
+        "declared_model_kind": "qat_int8",
+        "inference_success": true,
+        "input_dtype": "f32",
+        "input_shape": "[1,3,640,640]",
+        "outputs": [
+          {
+            "dtype": "float32",
+            "finite": true,
+            "shape": [
+              1,
+              7,
+              8400
+            ]
+          }
+        ],
+        "path": "/home/humanoid/ros2_jazzy/skripsi-yolo11-op3/artifacts/openvino/qat_int8/model.xml"
+      }
+    },
+    "openvino_version": "2026.3.1-22476-759c5a6ab8c-releases/2026/3",
+    "python_version": "3.12.3",
+    "timestamp_utc": "2026-10-07T12:22:57.174791+00:00"
+  },
+  "timestamp_utc": "2026-10-07T12:24:41.656987+00:00",
+  "true_qat_checkpoint": {
+    "class_mapping": {
+      "0": "ball",
+      "1": "gawang",
+      "2": "robot"
+    },
+    "format": "PyTorch checkpoint",
+    "manifest_status": "passed",
+    "method": "nncf.torch.create_compressed_model (never nncf.quantize)",
+    "name": "YOLO11n true NNCF QAT best checkpoint",
+    "path": "artifacts/checkpoints/qat/qat_best.pt",
+    "provenance_status": "confirmed by checkpoint manifest",
+    "quantizer_count": null,
+    "selection_manifest_present": true,
+    "size_bytes": null
+  },
+  "warnings": [
+    "Model labels follow user-confirmed artifact folder names; payload identity is not independently verified.",
+    "Canonical OpenVINO paths under artifacts/openvino are recorded separately from experiment comparator copies.",
+    "A passed export manifest does not mean a Git LFS pointer is a loadable model in the current working tree.",
+    "PTQ metrics are not relabeled or used as QAT results.",
+    "Dataset P/R/F1/mAP metrics are not derived from camera observations."
+  ],
+  "note": "Inventaris artefak model final untuk pengujian ROBOTIS OP3 (FP32 Ultralytics, FP32 OpenVINO, QAT INT8 OpenVINO)."
+}

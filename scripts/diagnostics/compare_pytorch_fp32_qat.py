@@ -22,9 +22,9 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_FP32_REPORT = ROOT / "experiments/final_test/fp32_test_metrics.json"
-DEFAULT_QAT_REPORT = ROOT / "experiments/final_test/qat_test_metrics.json"
-DEFAULT_OUTPUT_DIR = ROOT / "experiments/final_test"
+DEFAULT_FP32_REPORT = ROOT / "experiments/03_evaluasi_test_pytorch/fp32_test_metrics.json"
+DEFAULT_QAT_REPORT = ROOT / "experiments/03_evaluasi_test_pytorch/qat_test_metrics.json"
+DEFAULT_OUTPUT_DIR = ROOT / "experiments/03_evaluasi_test_pytorch"
 FP32_CHECKPOINT = ROOT / "artifacts/checkpoints/fp32/best.pt"
 QAT_CHECKPOINT = ROOT / "artifacts/checkpoints/qat/qat_best.pt"
 EXPECTED_CLASSES = ("ball", "gawang", "robot")

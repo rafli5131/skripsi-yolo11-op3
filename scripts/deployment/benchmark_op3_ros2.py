@@ -30,7 +30,7 @@ from _shared.op3_model_audit import qat_validation_gate, ptq_validation_gate
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_DIR = ROOT / "experiments/hardware_op3"
+OUTPUT_DIR = ROOT / "experiments/06_op3_diam_dan_bergerak"
 
 
 def temperatures_c() -> list[float]:

@@ -1,0 +1,71 @@
+{
+  "evaluator_configuration": {
+    "augment": false,
+    "batch": 16,
+    "cache": false,
+    "conf": 0.001,
+    "conf_source": "Ultralytics detection validation default resolved from conf=None; not tuned on TEST",
+    "device": "0",
+    "fraction": 1.0,
+    "imgsz": 640,
+    "iou": 0.7,
+    "plots": true,
+    "rect": true,
+    "split": "test",
+    "workers": 2
+  },
+  "evaluator_return": {
+    "fitness": 0.65734,
+    "metrics/mAP50(B)": 0.95393,
+    "metrics/mAP50-95(B)": 0.65734,
+    "metrics/precision(B)": 0.86707,
+    "metrics/recall(B)": 0.9331,
+    "val/box_loss": 0.99506,
+    "val/cls_loss": 0.69739,
+    "val/dfl_loss": 1.15496
+  },
+  "fake_quant_calls": 7398,
+  "model": "QAT NNCF fake-quantized PyTorch",
+  "overall": {
+    "F1": 0.8988746494242401,
+    "mAP50": 0.9539288156820862,
+    "mAP50-95": 0.6573428004089821,
+    "precision": 0.8670689796323554,
+    "recall": 0.933102550909993
+  },
+  "per_class": {
+    "ball": {
+      "F1": 0.9391073184230326,
+      "mAP50": 0.9763016526420081,
+      "mAP50-95": 0.7334225983050375,
+      "precision": 0.9049849979418054,
+      "recall": 0.9759036144578314
+    },
+    "gawang": {
+      "F1": 0.8674793348942955,
+      "mAP50": 0.923364773444001,
+      "mAP50-95": 0.5322794251783756,
+      "precision": 0.8902276304719648,
+      "recall": 0.8458646616541353
+    },
+    "robot": {
+      "F1": 0.88351701066889,
+      "mAP50": 0.9621200209602497,
+      "mAP50-95": 0.7063263777435327,
+      "precision": 0.8059943104832958,
+      "recall": 0.9775393766180122
+    }
+  },
+  "test_annotations": 734,
+  "test_images": 592,
+  "timing": {
+    "label": "DIAGNOSTIC \u2014 NOT FINAL DEPLOYMENT BENCHMARK",
+    "unit": "milliseconds per image",
+    "values": {
+      "inference": 13.805565932400626,
+      "loss": 0.38422368674513857,
+      "postprocess": 0.549881816589953,
+      "preprocess": 0.20122350306829084
+    }
+  }
+}

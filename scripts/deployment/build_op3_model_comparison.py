@@ -7,8 +7,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 MODELS = [('fp32_pytorch', 'FP32 PyTorch (tanpa OpenVINO)'),
-          ('fp32', 'FP32 OpenVINO'), ('ptq_int8', 'PTQ INT8 OpenVINO'),
-          ('qat_int8', 'QAT INT8 OpenVINO')]
+          ('fp32', 'FP32 OpenVINO'), ('qat_int8', 'QAT INT8 OpenVINO')]
 
 
 def plot_camera(root, rows):
@@ -99,7 +98,7 @@ def build(root):
         write_table(root/f'comparison_{mode}.csv', [r for r in rows if r['mode'] == mode])
     accuracy = []
     for key, label in [('fp32', 'FP32 native PyTorch checkpoint'), ('qat', 'QAT native PyTorch checkpoint')]:
-        source = REPO/f'experiments/final_test/{key}_test_metrics.json'
+        source = REPO/f'experiments/03_evaluasi_test_pytorch/{key}_test_metrics.json'
         metrics = json.loads(source.read_text())['overall']
         accuracy.append({'model': label, 'split': 'TEST',
                          **{k: metrics[k] for k in ('precision', 'recall', 'F1', 'mAP50', 'mAP50-95')}})

@@ -32,7 +32,7 @@ from _shared.op3_model_audit import ptq_validation_gate, qat_validation_gate
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_DIR = ROOT / "experiments/server_openvino"
+OUTPUT_DIR = ROOT / "experiments/04_verifikasi_val_openvino"
 DATA_YAML = ROOT / "data/dataset/data.yaml"
 CLASSES = {0: "ball", 1: "gawang", 2: "robot"}
 EXPECTED_IMAGES = 1213
@@ -40,7 +40,6 @@ EXPECTED_ANNOTATIONS = 1525
 SPECS = (
     ("fp32_native", "FP32 native PyTorch", "pt", "artifacts/checkpoints/fp32/best.pt"),
     ("fp32_openvino", "FP32 OpenVINO", "ir", "artifacts/openvino/fp32/model.xml"),
-    ("ptq_int8", "PTQ INT8 OpenVINO", "ir", "experiments/ptq/backend_models/ptq_openvino_model/model.xml"),
     ("qat_int8", "QAT INT8 OpenVINO", "ir", "artifacts/openvino/qat_int8/model.xml"),
 )
 CONFIG = {
@@ -65,9 +64,8 @@ METRICS = ("precision", "recall", "F1", "mAP50", "mAP50-95")
 
 def require_artifacts() -> dict[str, dict[str, Any]]:
     qat = qat_validation_gate(ROOT)
-    ptq = ptq_validation_gate(ROOT, ROOT / SPECS[2][3])
-    if not qat["accepted"] or not ptq["accepted"]:
-        raise RuntimeError(f"Provenance gate failed: QAT={qat['reasons']}, PTQ={ptq['reasons']}")
+    if not qat["accepted"]:
+        raise RuntimeError(f"Provenance gate failed: QAT={qat['reasons']}")
 
     records: dict[str, dict[str, Any]] = {}
     for slug, label, kind, relative in SPECS:
