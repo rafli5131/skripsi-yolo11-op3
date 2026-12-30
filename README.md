@@ -33,6 +33,8 @@ Gunakan tabel di bawah untuk langsung menuju data, tabel, grafik, maupun kode pr
 | Bagian Naskah Skripsi | Penjelasan & Isi Utama | Tautan Langsung di Repositori |
 | --- | --- | --- |
 | **Panduan Sidang & Peta Kode** | Peta lengkap Kode Program 5.1–5.8, Lampiran A.1–A.14, dan poin tanya-jawab sidang | [`docs/PANDUAN_SIDANG_DAN_PETA_KODE.md`](docs/PANDUAN_SIDANG_DAN_PETA_KODE.md) |
+| **Penjelasan Semua Fungsi Kode** | Penjelasan lengkap seluruh 56 file kode aktif (`.py` & `.sh`), fungsi (`def`), dan kelas (`class`) | [`docs/PENJELASAN_FUNGSI_KODE.md`](docs/PENJELASAN_FUNGSI_KODE.md) |
+| **Peta Hitung Manual Metrik** | Lokasi file & rumus manual Precision, Recall, F1, mAP, inferensi, FPS, CPU, dan RSS | [`fitur.md`](fitur.md) |
 | **Bab 3.2.4 & Bab 5.4.1 — Dataset** | 6.405 citra (`ball`, `gawang`, `robot`): 4.600 TRAIN, 1.213 VAL, 592 TEST + skrip unduh & audit | [`data/dataset/README.md`](data/dataset/README.md) · [`data.yaml`](data/dataset/data.yaml) · [`step01`](scripts/step01_download_dataset.py) · [`step02`](scripts/step02_audit_dataset.py) |
 | **Bab 5.4.2 — Pelatihan FP32 (Tabel 5.1)** | Konfigurasi `AdamW` 100 epoch, kurva pelatihan (**Gambar 5.20**), dan checkpoint `best.pt` | [`experiments/01_pelatihan_fp32/TABEL_5_1_PELATIHAN_FP32.md`](experiments/01_pelatihan_fp32/TABEL_5_1_PELATIHAN_FP32.md) · [`artifacts/checkpoints/fp32/`](artifacts/checkpoints/fp32/) |
 | **Bab 5.4.3 — QAT NNCF (Tabel 5.2)** | Seleksi 5 kandidat QAT (C1–C5) pada VAL (**Gambar 5.21**), pemenang **C4 epoch 5** (`qat_best.pt`) | [`experiments/02_seleksi_qat/TABEL_5_2_SELEKSI_KANDIDAT_QAT.md`](experiments/02_seleksi_qat/TABEL_5_2_SELEKSI_KANDIDAT_QAT.md) · [`artifacts/checkpoints/qat/`](artifacts/checkpoints/qat/) |
