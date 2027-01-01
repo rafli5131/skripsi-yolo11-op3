@@ -1,0 +1,249 @@
+{
+  "delta_pp_qat_ov_vs_fp32_ov": {
+    "F1": -4.996609148920072,
+    "mAP50": -1.3331928125676074,
+    "mAP50-95": -12.172295353712936,
+    "precision": -7.301905633181427,
+    "recall": -2.4136581500989185
+  },
+  "delta_pp_qat_ov_vs_qat_pytorch": {
+    "F1": -0.09596372574782741,
+    "mAP50": 0.11730777456901986,
+    "mAP50-95": -0.5511718007601862,
+    "precision": 0.27256355548032074,
+    "recall": -0.5356183082178445
+  },
+  "delta_pp_vs_fp32_pytorch": {
+    "fp32_openvino": {
+      "F1": -0.03130622074296596,
+      "mAP50": 0.01984267400283457,
+      "mAP50-95": 0.024232395652978855,
+      "precision": 0.2787049937151842,
+      "recall": -0.3608852585684441
+    },
+    "qat_int8_openvino": {
+      "F1": -5.027915369663038,
+      "mAP50": -1.3133501385647728,
+      "mAP50-95": -12.148062958059958,
+      "precision": -7.023200639466243,
+      "recall": -2.7745434086673626
+    },
+    "qat_pytorch": {
+      "F1": -4.931951643915211,
+      "mAP50": -1.4306579131337926,
+      "mAP50-95": -11.59689115729977,
+      "precision": -7.295764194946564,
+      "recall": -2.238925100449518
+    }
+  },
+  "git_commit_at_evaluation": "8e1c849cd92320a21e9b683774a25357c01c2799",
+  "identical_configuration": {
+    "amp": false,
+    "augment": false,
+    "batch": 1,
+    "conf": 0.001,
+    "device": "cpu",
+    "imgsz": 640,
+    "iou": 0.7,
+    "rect": false,
+    "split": "test"
+  },
+  "results": {
+    "fp32_openvino": {
+      "artifacts": [
+        {
+          "path": "artifacts/openvino/fp32/model.xml",
+          "sha256": "233bb872e218ab3bf525188b0e105eea9f2a79e60ffecb4b767e63939ba257e7",
+          "size_bytes": 324944
+        },
+        {
+          "path": "artifacts/openvino/fp32/model.bin",
+          "sha256": "e85f45438b5f7c8858b1a168a03f61b12a73b8159391529d19b84e09ff854026",
+          "size_bytes": 10431992
+        }
+      ],
+      "fake_quant_calls": null,
+      "label": "FP32 OpenVINO",
+      "overall": {
+        "F1": 0.930108380915644,
+        "mAP50": 0.9662098251535832,
+        "mAP50-95": 0.7789189786654961,
+        "precision": 0.9176313661983698,
+        "recall": 0.9429293720961596
+      },
+      "per_class": {
+        "ball": {
+          "F1": 0.9576481593059626,
+          "mAP50": 0.9894432507098457,
+          "mAP50-95": 0.911839024748196,
+          "precision": 0.929148206266827,
+          "recall": 0.9879518072289156
+        },
+        "gawang": {
+          "F1": 0.8678925113865308,
+          "mAP50": 0.9274943796218609,
+          "mAP50-95": 0.5763594802902265,
+          "precision": 0.8697465170940698,
+          "recall": 0.8660463930931767
+        },
+        "robot": {
+          "F1": 0.9642825943290932,
+          "mAP50": 0.9816918451290431,
+          "mAP50-95": 0.8485584309580654,
+          "precision": 0.9539993752342125,
+          "recall": 0.9747899159663865
+        }
+      },
+      "resolved_batch": 1,
+      "resolved_conf": 0.001,
+      "resolved_imgsz": 640,
+      "resolved_iou": 0.7,
+      "resolved_rect": false
+    },
+    "fp32_pytorch": {
+      "fake_quant_calls": null,
+      "label": "FP32 PyTorch",
+      "overall": {
+        "F1": 0.9304214431230736,
+        "mAP50": 0.9660113984135549,
+        "mAP50-95": 0.7786766547089663,
+        "precision": 0.914844316261218,
+        "recall": 0.946538224681844
+      },
+      "per_class": {
+        "ball": {
+          "F1": 0.9563733556870451,
+          "mAP50": 0.9893119060091297,
+          "mAP50-95": 0.9111968880066585,
+          "precision": 0.9267510964076474,
+          "recall": 0.9879518072289156
+        },
+        "gawang": {
+          "F1": 0.8723664234480564,
+          "mAP50": 0.9270304441024919,
+          "mAP50-95": 0.5762746451621747,
+          "precision": 0.8679059801441121,
+          "recall": 0.8768729508502299
+        },
+        "robot": {
+          "F1": 0.9621716428369704,
+          "mAP50": 0.9816918451290431,
+          "mAP50-95": 0.8485584309580654,
+          "precision": 0.9498758722318941,
+          "recall": 0.9747899159663865
+        }
+      },
+      "resolved_batch": 1,
+      "resolved_conf": 0.001,
+      "resolved_imgsz": 640,
+      "resolved_iou": 0.7,
+      "resolved_rect": false
+    },
+    "qat_int8_openvino": {
+      "artifacts": [
+        {
+          "path": "artifacts/openvino/qat_int8/model.xml (commit e6026dd / val_qat_int8.json)",
+          "sha256": "0a97a52f7a72ae9667c6f501ac1e0f44ff04bb5a860ac072e4f39ad406c424b2",
+          "size_bytes": 735797
+        },
+        {
+          "path": "artifacts/openvino/qat_int8/model.bin (commit e6026dd / val_qat_int8.json)",
+          "sha256": "4a88143019b418edd879932820589c18557dfe9954196fa92025749505bc6352",
+          "size_bytes": 2744884
+        }
+      ],
+      "fake_quant_calls": null,
+      "label": "QAT INT8 OpenVINO (Canonical 112 FakeQuantize + 88 INT8, 3.319 MiB)",
+      "overall": {
+        "F1": 0.8801422894264432,
+        "mAP50": 0.9528778970279072,
+        "mAP50-95": 0.6571960251283667,
+        "precision": 0.8446123098665556,
+        "recall": 0.9187927905951704
+      },
+      "per_class": {
+        "ball": {
+          "F1": 0.9023851324972265,
+          "mAP50": 0.9752930092430478,
+          "mAP50-95": 0.7201055990388203,
+          "precision": 0.8304589417398177,
+          "recall": 0.9879518072289156
+        },
+        "gawang": {
+          "F1": 0.8510851239650657,
+          "mAP50": 0.9252188670655932,
+          "mAP50-95": 0.5370680723288797,
+          "precision": 0.9065191875708206,
+          "recall": 0.8020400099347468
+        },
+        "robot": {
+          "F1": 0.8734730290219166,
+          "mAP50": 0.9581218147750804,
+          "mAP50-95": 0.7144144040174003,
+          "precision": 0.7968588002890284,
+          "recall": 0.9663865546218487
+        }
+      },
+      "resolved_batch": 1,
+      "resolved_conf": 0.001,
+      "resolved_imgsz": 640,
+      "resolved_iou": 0.7,
+      "resolved_rect": false
+    },
+    "qat_pytorch": {
+      "fake_quant_calls": 118398,
+      "label": "QAT PyTorch",
+      "nncf_backend": {
+        "backend": "pure-pytorch-nncf-reference-cpu",
+        "nncf_version": "2.13.0"
+      },
+      "overall": {
+        "F1": 0.8811019266839215,
+        "mAP50": 0.951704819282217,
+        "mAP50-95": 0.6627077431359686,
+        "precision": 0.8418866743117523,
+        "recall": 0.9241489736773488
+      },
+      "per_class": {
+        "ball": {
+          "F1": 0.8967916129395654,
+          "mAP50": 0.9680705565743988,
+          "mAP50-95": 0.7233602678044669,
+          "precision": 0.821033306519463,
+          "recall": 0.9879518072289156
+        },
+        "gawang": {
+          "F1": 0.8633587929447291,
+          "mAP50": 0.9280900817649005,
+          "mAP50-95": 0.5437441354309248,
+          "precision": 0.9139077563415523,
+          "recall": 0.8181085591812823
+        },
+        "robot": {
+          "F1": 0.8697715249416693,
+          "mAP50": 0.9589538195073513,
+          "mAP50-95": 0.7210188261725146,
+          "precision": 0.7907189600742417,
+          "recall": 0.9663865546218487
+        }
+      },
+      "resolved_batch": 1,
+      "resolved_conf": 0.001,
+      "resolved_imgsz": 640,
+      "resolved_iou": 0.7,
+      "resolved_rect": false
+    }
+  },
+  "split": "test",
+  "test_annotations": 734,
+  "test_images": 592,
+  "timestamp_utc": "2027-01-01T09:20:28.279515+00:00",
+  "versions": {
+    "nncf": "2.13.0",
+    "openvino": "2024.4.0-16579-c3152d32c9c-releases/2024/4",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.17",
+    "torch": "2.4.1+cpu",
+    "ultralytics": "8.4.130"
+  }
+}
